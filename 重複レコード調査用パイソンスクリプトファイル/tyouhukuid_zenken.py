@@ -82,6 +82,101 @@ def collect_external(groups):
     return found, malformed
 
 
+def collect_parent_stats(pages, groups, embedded_limit):
+    """Compare per-parent reply counts from both RAW sources."""
+    parents = {}
+
+    def ensure_parent(parent_id):
+        if parent_id is None:
+            return None
+        if parent_id not in parents:
+            parents[parent_id] = {
+                "total_reply_count": None,
+                "embedded_reply_ids": set(),
+                "embedded_occurrences": 0,
+                "external_reply_ids": set(),
+                "external_occurrences": 0,
+            }
+        return parents[parent_id]
+
+    for page in pages:
+        for thread in page.get("items", []):
+            thread_snippet = thread.get("snippet", {})
+            top_level = thread_snippet.get("topLevelComment", {})
+            parent_id = top_level.get("id") or thread.get("id")
+            stats = ensure_parent(parent_id)
+            if stats is None:
+                continue
+            total = thread_snippet.get("totalReplyCount", 0)
+            stats["total_reply_count"] = total if isinstance(total, int) else None
+            for reply in thread.get("replies", {}).get("comments", []):
+                reply_id = reply.get("id")
+                if reply_id:
+                    stats["embedded_reply_ids"].add(reply_id)
+                    stats["embedded_occurrences"] += 1
+
+    for group in groups:
+        parent_id = group.get("parent_id")
+        stats = ensure_parent(parent_id)
+        if stats is None:
+            continue
+        for response in group.get("raw_responses", []):
+            for reply in response.get("items", []):
+                reply_id = reply.get("id")
+                if reply_id:
+                    stats["external_reply_ids"].add(reply_id)
+                    stats["external_occurrences"] += 1
+
+    details = []
+    classification_counts = Counter()
+    for parent_id in sorted(parents):
+        stats = parents[parent_id]
+        embedded_ids = stats["embedded_reply_ids"]
+        external_ids = stats["external_reply_ids"]
+        external_only = external_ids - embedded_ids
+        total = stats["total_reply_count"]
+        embedded_count = len(embedded_ids)
+        external_count = len(external_ids)
+        expected_not_embedded = (
+            max(total - embedded_count, 0) if total is not None else None
+        )
+        limit_reached = embedded_count >= embedded_limit
+
+        if not external_only:
+            classification = "no_external_only_replies"
+        elif limit_reached:
+            classification = "limit_reached_with_external_only"
+        else:
+            classification = "external_only_below_embedded_limit"
+        classification_counts[classification] += 1
+
+        details.append({
+            "parent_id": parent_id,
+            "total_reply_count": total,
+            "embedded_reply_count": embedded_count,
+            "embedded_occurrences": stats["embedded_occurrences"],
+            "external_reply_count": external_count,
+            "external_occurrences": stats["external_occurrences"],
+            "external_only_reply_count": len(external_only),
+            "expected_not_embedded_count": expected_not_embedded,
+            "external_only_matches_reported_gap": (
+                len(external_only) == expected_not_embedded
+                if expected_not_embedded is not None else None
+            ),
+            "embedded_limit": embedded_limit,
+            "embedded_limit_reached": limit_reached,
+            "classification": classification,
+            "external_only_reply_ids": sorted(external_only),
+        })
+
+    return {
+        "embedded_reply_limit": embedded_limit,
+        "parent_count": len(details),
+        "classification_counts": dict(classification_counts),
+        "parents": details,
+    }
+
+
 def occurrence_summary(found):
     return {
         "occurrences": sum(len(items) for items in found.values()),
@@ -97,6 +192,8 @@ def main():
                         help="Directory containing comments_raw_*.json and comment_replies_raw_*.json")
     parser.add_argument("--json-out", type=Path,
                         help="Optional path for a separate JSON report")
+    parser.add_argument("--embedded-reply-limit", type=int, default=5,
+                        help="Embedded replies per thread expected maximum (default: 5)")
     args = parser.parse_args()
 
     comments_files = sorted(args.root.glob("comments_raw_*.json"))
@@ -114,6 +211,11 @@ def main():
     groups = load_json(replies_files[0])
     embedded, embedded_missing_ids = collect_embedded(pages)
     external, external_missing_ids = collect_external(groups)
+    if args.embedded_reply_limit < 1:
+        parser.error("--embedded-reply-limit must be at least 1")
+    parent_stats = collect_parent_stats(
+        pages, groups, args.embedded_reply_limit
+    )
 
     embedded_ids = set(embedded)
     external_ids = set(external)
@@ -182,6 +284,7 @@ def main():
         },
         "embedded": occurrence_summary(embedded),
         "external": occurrence_summary(external),
+        "per_parent_reply_counts": parent_stats,
         "cross_source": {
             "shared_unique_ids": len(shared_ids),
             "embedded_only_unique_ids": len(embedded_only),
@@ -215,6 +318,21 @@ def main():
     for category in ("exact_match", "metadata_only_difference", "content_difference"):
         print("  {}: {}".format(category, shared_comparison.get(category, 0)))
     print("Shared IDs with parent mismatch:", len(parent_mismatches))
+    print("Per-parent reply count audit:")
+    print("  Parents:", parent_stats["parent_count"])
+    print("  Embedded reply limit:", parent_stats["embedded_reply_limit"])
+    for category, count in sorted(parent_stats["classification_counts"].items()):
+        print("  {}: {}".format(category, count))
+    for parent in parent_stats["parents"]:
+        if parent["external_only_reply_count"]:
+            print(
+                "  parent={parent_id}: total={total_reply_count}, "
+                "embedded={embedded_reply_count}, external={external_reply_count}, "
+                "external_only={external_only_reply_count}, "
+                "reported_gap={expected_not_embedded_count}, "
+                "gap_match={external_only_matches_reported_gap}, "
+                "classification={classification}".format(**parent)
+            )
     print("Records without ID: embedded={}, external={}".format(
         embedded_missing_ids, external_missing_ids
     ))
