@@ -351,6 +351,10 @@ def fetch_all_comments(
                     logger.warning(message)
                     continue
 
+                reply_record = {"parent_id": parent_id, "raw_responses": []}
+                result_data["comment_replies_raw_responses"].append(
+                    reply_record)
+
                 if len(embedded_reply_ids) >= reply_count:
                     logger.debug(
                         "埋め込み返信で全件取得済みのため外部取得を省略: parent_id=%s, embedded=%d, total=%d",
@@ -359,10 +363,6 @@ def fetch_all_comments(
                         reply_count
                     )
                     continue
-
-                reply_record = {"parent_id": parent_id, "raw_responses": []}
-                result_data["comment_replies_raw_responses"].append(
-                    reply_record)
                 reply_page_token = None
                 reply_page_number = 0
 
