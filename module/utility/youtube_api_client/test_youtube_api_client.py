@@ -658,7 +658,10 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
                 self.assertEqual(fetched_count, reply_count + 1)
                 self.assertEqual(expected_count, reply_count + 1)
                 self.assertEqual(data["fetch_status"], "complete")
-                self.assertEqual(data["comment_replies_raw_responses"], [])
+                self.assertEqual(
+                    data["comment_replies_raw_responses"],
+                    [{"parent_id": "parent-1", "raw_responses": []}]
+                )
                 service.comments.return_value.list.assert_not_called()
 
     @patch.object(youtube_api_client, "get_youtube_service")
