@@ -376,7 +376,7 @@ def fetch_all_comments(
 
                 # totalReplyCount=0 と埋め込み返信の存在が矛盾する場合は、
                 # 返信総数不明として外部取得し、期待件数も確定しない。
-                if reply_count == 0 and embedded_reply_ids:
+                if reply_count == 0 and embedded_replies:
                     reply_count = None
                     reply_totals_known = False
                     logger.warning(
