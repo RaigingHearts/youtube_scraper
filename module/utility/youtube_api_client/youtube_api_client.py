@@ -312,6 +312,32 @@ def fetch_all_comments(
                 if comment_threads_completed and thread_items_accounted == len(thread_items):
                     expected_total_confirmed = True
 
+                embedded_replies = thread.get("replies", {}).get("comments", [])
+                embedded_reply_ids = set()
+                for embedded_reply in embedded_replies:
+                    reply_id = embedded_reply.get("id")
+                    if not reply_id:
+                        continue
+                    if reply_id in embedded_reply_ids:
+                        duplicate_reply_count += 1
+                        logger.warning(
+                            "埋め込み返信内の重複を検出: id=%s, parent_id=%s",
+                            reply_id,
+                            parent_id
+                        )
+                        continue
+                    embedded_reply_ids.add(reply_id)
+                    if reply_id in seen_reply_ids:
+                        duplicate_reply_count += 1
+                        logger.warning(
+                            "返信コメントの重複を検出: id=%s, parent_id=%s",
+                            reply_id,
+                            parent_id
+                        )
+                        continue
+                    seen_reply_ids.add(reply_id)
+                    comments_fetched_count += 1
+
                 if reply_count <= 0:
                     continue
 
@@ -319,6 +345,15 @@ def fetch_all_comments(
                     message = "返信数が記録されたスレッドに親コメントIDがないため、返信取得をスキップしました。"
                     record_error("reply_comments", message)
                     logger.warning(message)
+                    continue
+
+                if len(embedded_reply_ids) >= reply_count:
+                    logger.debug(
+                        "埋め込み返信で全件取得済みのため外部取得を省略: parent_id=%s, embedded=%d, total=%d",
+                        parent_id,
+                        len(embedded_reply_ids),
+                        reply_count
+                    )
                     continue
 
                 reply_record = {"parent_id": parent_id, "raw_responses": []}
