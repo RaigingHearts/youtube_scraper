@@ -312,7 +312,11 @@ def fetch_all_comments(
                 if comment_threads_completed and thread_items_accounted == len(thread_items):
                     expected_total_confirmed = True
 
-                embedded_replies = thread.get("replies", {}).get("comments", [])
+                replies_data = thread.get("replies") or {}
+                embedded_replies = (
+                    replies_data.get("comments", [])
+                    if isinstance(replies_data, dict) else []
+                )
                 embedded_reply_ids = set()
                 for embedded_reply in embedded_replies:
                     reply_id = embedded_reply.get("id")
