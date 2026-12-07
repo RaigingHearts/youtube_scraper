@@ -148,11 +148,11 @@ def main():
         embedded_parents = sorted(set(
             item["snippet_parent_id"] or item["parent_id"]
             for item in embedded_records
-        ))
+        ), key=lambda value: "" if value is None else str(value))
         external_parents = sorted(set(
             item["snippet_parent_id"] or item["parent_id"]
             for item in external_records
-        ))
+        ), key=lambda value: "" if value is None else str(value))
         parent_match = bool(set(embedded_parents) & set(external_parents))
         if not parent_match:
             parent_mismatches.append(reply_id)
