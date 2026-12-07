@@ -312,11 +312,19 @@ def fetch_all_comments(
                 if comment_threads_completed and thread_items_accounted == len(thread_items):
                     expected_total_confirmed = True
 
+                if reply_count > 0 and not parent_id:
+                    message = "返信数が記録されたスレッドに親コメントIDがないため、返信取得をスキップしました。"
+                    record_error("reply_comments", message)
+                    logger.warning(message)
+                    continue
+
                 replies_data = thread.get("replies") or {}
                 embedded_replies = (
-                    replies_data.get("comments", [])
+                    replies_data.get("comments") or []
                     if isinstance(replies_data, dict) else []
                 )
+                if not isinstance(embedded_replies, list):
+                    embedded_replies = []
                 embedded_reply_ids = set()
                 for embedded_reply in embedded_replies:
                     reply_id = embedded_reply.get("id")
@@ -343,12 +351,6 @@ def fetch_all_comments(
                     comments_fetched_count += 1
 
                 if reply_count <= 0:
-                    continue
-
-                if not parent_id:
-                    message = "返信数が記録されたスレッドに親コメントIDがないため、返信取得をスキップしました。"
-                    record_error("reply_comments", message)
-                    logger.warning(message)
                     continue
 
                 reply_record = {"parent_id": parent_id, "raw_responses": []}
