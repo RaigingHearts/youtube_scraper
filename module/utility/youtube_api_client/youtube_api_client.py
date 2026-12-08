@@ -169,6 +169,7 @@ def fetch_all_comments(
     user_cancelled = False
     comment_threads_completed = False
     expected_total_confirmed = False
+    reply_totals_known = True
     comments_disabled = False
 
     def record_error(stage: str, message: str) -> None:
@@ -286,7 +287,19 @@ def fetch_all_comments(
             thread_items_accounted = 0
             for thread_index, thread in enumerate(thread_items, start=1):
                 thread_snippet = thread.get("snippet", {})
-                reply_count = thread_snippet.get("totalReplyCount", 0) or 0
+                raw_reply_count = thread_snippet.get("totalReplyCount")
+                reply_count_is_valid = (
+                    type(raw_reply_count) is int and raw_reply_count >= 0
+                )
+                reply_count = raw_reply_count if reply_count_is_valid else None
+                if not reply_count_is_valid:
+                    reply_totals_known = False
+                    logger.warning(
+                        "返信総数が欠落または不正なため、期待件数を未確定として扱います: parent_thread_id=%s, value_type=%s",
+                        thread.get("id"),
+                        type(raw_reply_count).__name__
+                    )
+
                 parent_comment = thread_snippet.get("topLevelComment", {})
                 parent_id = parent_comment.get("id") or thread.get("id")
 
@@ -307,23 +320,103 @@ def fetch_all_comments(
                     seen_parent_ids.add(parent_id)
                 comments_fetched_count += 1
                 total_threads_expected += 1
-                total_replies_expected += reply_count
                 thread_items_accounted += 1
                 if comment_threads_completed and thread_items_accounted == len(thread_items):
                     expected_total_confirmed = True
 
-                if reply_count <= 0:
-                    continue
+                replies_data = thread.get("replies") or {}
+                embedded_replies = (
+                    replies_data.get("comments") or []
+                    if isinstance(replies_data, dict) else []
+                )
+                if not isinstance(embedded_replies, list):
+                    logger.warning(
+                        "埋め込み返信コンテナがリストではないため無視します: parent_id=%s, value_type=%s",
+                        parent_id,
+                        type(embedded_replies).__name__
+                    )
+                    embedded_replies = []
 
-                if not parent_id:
-                    message = "返信数が記録されたスレッドに親コメントIDがないため、返信取得をスキップしました。"
+                if not parent_id and (
+                    reply_count is None or reply_count > 0 or embedded_replies
+                ):
+                    message = "返信数が不明または記録されたスレッドに親コメントIDがないため、返信取得をスキップしました。"
                     record_error("reply_comments", message)
                     logger.warning(message)
+                    continue
+
+                embedded_reply_ids = set()
+                for embedded_reply in embedded_replies:
+                    if not isinstance(embedded_reply, dict):
+                        logger.warning(
+                            "埋め込み返信の要素が辞書ではないため無視します: parent_id=%s, value_type=%s",
+                            parent_id,
+                            type(embedded_reply).__name__
+                        )
+                        continue
+                    reply_id = embedded_reply.get("id")
+                    if not isinstance(reply_id, str) or not reply_id:
+                        logger.warning(
+                            "埋め込み返信のIDが空または文字列ではないため無視します: parent_id=%s, value_type=%s",
+                            parent_id,
+                            type(reply_id).__name__
+                        )
+                        continue
+                    if reply_id in embedded_reply_ids or reply_id in seen_reply_ids:
+                        duplicate_reply_count += 1
+                        logger.warning(
+                            "返信コメントの重複を検出: id=%s, parent_id=%s",
+                            reply_id,
+                            parent_id
+                        )
+                        continue
+                    embedded_reply_ids.add(reply_id)
+                    seen_reply_ids.add(reply_id)
+                    comments_fetched_count += 1
+
+                # totalReplyCount=0 と埋め込み返信の存在が矛盾する場合は、
+                # 返信総数不明として外部取得し、期待件数も確定しない。
+                if reply_count == 0 and embedded_replies:
+                    reply_count = None
+                    reply_totals_known = False
+                    logger.warning(
+                        "返信総数0件と埋め込み返信が矛盾するため、外部取得へ進みます: parent_id=%s, embedded=%d",
+                        parent_id,
+                        len(embedded_reply_ids)
+                    )
+                elif (
+                    reply_count is not None
+                    and len(embedded_reply_ids) > reply_count
+                ):
+                    # 埋め込み返信がAPIの総数を超える場合は不整合として扱い、
+                    # 期待件数を未確定にして外部取得で再確認する。
+                    reply_count = None
+                    reply_totals_known = False
+                    logger.warning(
+                        "埋め込み返信数が返信総数を超過しているため、外部取得へ進みます: parent_id=%s, embedded=%d, total=%d",
+                        parent_id,
+                        len(embedded_reply_ids),
+                        raw_reply_count
+                    )
+
+                if reply_count is not None:
+                    total_replies_expected += reply_count
+
+                if reply_count == 0:
                     continue
 
                 reply_record = {"parent_id": parent_id, "raw_responses": []}
                 result_data["comment_replies_raw_responses"].append(
                     reply_record)
+
+                if reply_count is not None and len(embedded_reply_ids) == reply_count:
+                    logger.debug(
+                        "埋め込み返信で全件取得済みのため外部取得を省略: parent_id=%s, embedded=%d, total=%d",
+                        parent_id,
+                        len(embedded_reply_ids),
+                        reply_count
+                    )
+                    continue
                 reply_page_token = None
                 reply_page_number = 0
 
@@ -411,7 +504,7 @@ def fetch_all_comments(
                             comments_fetched_count,
                             (total_threads_expected +
                              total_replies_expected)
-                            if expected_total_confirmed
+                            if expected_total_confirmed and reply_totals_known
                             else None,
                             f"返信コメント取得中... ({comments_fetched_count}件)"
                         )
@@ -433,7 +526,7 @@ def fetch_all_comments(
                     comments_fetched_count,
                     (total_threads_expected +
                      total_replies_expected)
-                    if expected_total_confirmed
+                    if expected_total_confirmed and reply_totals_known
                     else None,
                     f"コメント取得中... ({comments_fetched_count}件)"
                 )
@@ -519,7 +612,8 @@ def fetch_all_comments(
     # 全コメントスレッドのページングが完了した場合に限り、返信見込み数も含む
     # 合計を確定値として返す。途中中断・ページ取得失敗時は未確定(0)とする。
     total_comments_expected = (
-        total_threads_expected + total_replies_expected if expected_total_confirmed else 0
+        total_threads_expected + total_replies_expected
+        if expected_total_confirmed and reply_totals_known else 0
     )
     if is_cancelled() or user_cancelled:
         result_data["fetch_status"] = "cancelled"
@@ -538,7 +632,8 @@ def fetch_all_comments(
         "親コメント重複=%d, 返信コメント重複=%d, 返信取得スレッド数=%d",
         result_data["fetch_status"],
         comments_fetched_count,
-        total_comments_expected if expected_total_confirmed else "未確定",
+        total_comments_expected
+        if expected_total_confirmed and reply_totals_known else "未確定",
         raw_thread_records_count,
         raw_reply_records_count,
         duplicate_parent_count,

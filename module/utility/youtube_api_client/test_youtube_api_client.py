@@ -627,6 +627,282 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
         assert_notification(self, data, "reply_comments", "error")
 
 
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_complete_embedded_replies_skip_external_fetch_and_count_unique_replies(
+        self, get_service
+    ):
+        for reply_count in (3, 5):
+            with self.subTest(reply_count=reply_count):
+                thread_response = {
+                    "items": [{
+                        "id": "parent-1",
+                        "snippet": {
+                            "totalReplyCount": reply_count,
+                            "topLevelComment": {"id": "parent-1"}
+                        },
+                        "replies": {
+                            "comments": [
+                                {"id": "reply-{}".format(index)}
+                                for index in range(1, reply_count + 1)
+                            ]
+                        }
+                    }]
+                }
+                service = make_service(thread_response, [])
+                get_service.return_value = service
+
+                data, fetched_count, expected_count = (
+                    youtube_api_client.fetch_all_comments("key", "video")
+                )
+
+                self.assertEqual(fetched_count, reply_count + 1)
+                self.assertEqual(expected_count, reply_count + 1)
+                self.assertEqual(data["fetch_status"], "complete")
+                self.assertEqual(
+                    data["comment_replies_raw_responses"],
+                    [{"parent_id": "parent-1", "raw_responses": []}]
+                )
+                service.comments.return_value.list.assert_not_called()
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_incomplete_embedded_replies_fetch_all_pages_without_double_counting(
+        self, get_service
+    ):
+        embedded_replies = [
+            {"id": "reply-{}".format(index)}
+            for index in range(1, 6)
+        ]
+        thread_response = {
+            "items": [{
+                "id": "parent-1",
+                "snippet": {
+                    "totalReplyCount": 6,
+                    "topLevelComment": {"id": "parent-1"}
+                },
+                "replies": {"comments": embedded_replies}
+            }]
+        }
+        external_page = {
+            "items": [
+                {"id": "reply-{}".format(index)}
+                for index in range(1, 7)
+            ]
+        }
+        service = make_service(thread_response, [external_page])
+        get_service.return_value = service
+
+        data, fetched_count, expected_count = (
+            youtube_api_client.fetch_all_comments("key", "video")
+        )
+
+        self.assertEqual(fetched_count, 7)
+        self.assertEqual(expected_count, 7)
+        self.assertEqual(data["fetch_status"], "complete")
+        self.assertEqual(
+            data["comment_replies_raw_responses"],
+            [{"parent_id": "parent-1", "raw_responses": [external_page]}]
+        )
+        self.assertEqual(service.comments.return_value.list.call_count, 1)
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_no_embedded_replies_still_fetches_external_replies(self, get_service):
+        thread_response = {
+            "items": [{
+                "id": "parent-1",
+                "snippet": {
+                    "totalReplyCount": 3,
+                    "topLevelComment": {"id": "parent-1"}
+                }
+            }]
+        }
+        external_page = {
+            "items": [
+                {"id": "reply-1"},
+                {"id": "reply-2"},
+                {"id": "reply-3"}
+            ]
+        }
+        service = make_service(thread_response, [external_page])
+        get_service.return_value = service
+
+        data, fetched_count, expected_count = (
+            youtube_api_client.fetch_all_comments("key", "video")
+        )
+
+        self.assertEqual(fetched_count, 4)
+        self.assertEqual(expected_count, 4)
+        self.assertEqual(data["fetch_status"], "complete")
+        self.assertEqual(service.comments.return_value.list.call_count, 1)
+
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_malformed_embedded_reply_items_and_ids_are_ignored_safely(
+        self, get_service
+    ):
+        thread_response = {
+            "items": [{
+                "id": "parent-1",
+                "snippet": {
+                    "totalReplyCount": 2,
+                    "topLevelComment": {"id": "parent-1"}
+                },
+                "replies": {
+                    "comments": [
+                        None,
+                        "invalid",
+                        {"id": []},
+                        {"id": "reply-1"}
+                    ]
+                }
+            }]
+        }
+        external_page = {
+            "items": [
+                {"id": "reply-1"},
+                {"id": "reply-2"}
+            ]
+        }
+        service = make_service(thread_response, [external_page])
+        get_service.return_value = service
+
+        data, fetched_count, expected_count = (
+            youtube_api_client.fetch_all_comments("key", "video")
+        )
+
+        self.assertEqual(fetched_count, 3)
+        self.assertEqual(expected_count, 3)
+        self.assertEqual(data["fetch_status"], "complete")
+        self.assertEqual(
+            data["comment_replies_raw_responses"],
+            [{"parent_id": "parent-1", "raw_responses": [external_page]}]
+        )
+        self.assertEqual(service.comments.return_value.list.call_count, 1)
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_unknown_or_invalid_reply_totals_do_not_confirm_expected_count(
+        self, get_service
+    ):
+        missing = object()
+        cases = [
+            ("missing", missing),
+            ("null", None),
+            ("zero_with_embedded_replies", 0),
+            ("negative", -1),
+            ("string", "2"),
+        ]
+
+        for case_name, raw_reply_count in cases:
+            with self.subTest(case=case_name):
+                snippet = {
+                    "topLevelComment": {"id": "parent-1"}
+                }
+                if raw_reply_count is not missing:
+                    snippet["totalReplyCount"] = raw_reply_count
+                thread_response = {
+                    "items": [{
+                        "id": "parent-1",
+                        "snippet": snippet,
+                        "replies": {
+                            "comments": [
+                                {"id": "reply-1"},
+                                {"id": "reply-2"}
+                            ]
+                        }
+                    }]
+                }
+                external_page = {
+                    "items": [
+                        {"id": "reply-1"},
+                        {"id": "reply-2"}
+                    ]
+                }
+                service = make_service(thread_response, [external_page])
+                get_service.return_value = service
+                progress_updates = []
+
+                data, fetched_count, expected_count = (
+                    youtube_api_client.fetch_all_comments(
+                        "key",
+                        "video",
+                        progress_callback=lambda current, total, message: (
+                            progress_updates.append((current, total))
+                        )
+                    )
+                )
+
+                self.assertEqual(fetched_count, 3)
+                self.assertEqual(expected_count, 0)
+                self.assertEqual(data["fetch_status"], "complete")
+                self.assertEqual(progress_updates[-1], (3, None))
+                self.assertEqual(
+                    data["comment_replies_raw_responses"],
+                    [{
+                        "parent_id": "parent-1",
+                        "raw_responses": [external_page]
+                    }]
+                )
+                self.assertEqual(
+                    service.comments.return_value.list.call_count, 1
+                )
+
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_embedded_reply_count_exceeding_total_falls_back_without_double_counting(
+        self, get_service
+    ):
+        thread_response = {
+            "items": [{
+                "id": "parent-1",
+                "snippet": {
+                    "totalReplyCount": 2,
+                    "topLevelComment": {"id": "parent-1"}
+                },
+                "replies": {
+                    "comments": [
+                        {"id": "reply-1"},
+                        {"id": "reply-2"},
+                        {"id": "reply-3"}
+                    ]
+                }
+            }]
+        }
+        external_page = {
+            "items": [
+                {"id": "reply-1"},
+                {"id": "reply-2"},
+                {"id": "reply-3"}
+            ]
+        }
+        service = make_service(thread_response, [external_page])
+        get_service.return_value = service
+        progress_updates = []
+
+        with self.assertLogs(youtube_api_client.logger, level="WARNING") as captured:
+            data, fetched_count, expected_count = (
+                youtube_api_client.fetch_all_comments(
+                    "key",
+                    "video",
+                    progress_callback=lambda current, total, message: (
+                        progress_updates.append((current, total))
+                    )
+                )
+            )
+
+        self.assertEqual(data["fetch_status"], "complete")
+        self.assertEqual(fetched_count, 4)
+        self.assertEqual(expected_count, 0)
+        self.assertEqual(progress_updates[-1], (4, None))
+        self.assertIn("埋め込み返信数が返信総数を超過", "\n".join(captured.output))
+        self.assertEqual(
+            data["comment_replies_raw_responses"],
+            [{
+                "parent_id": "parent-1",
+                "raw_responses": [external_page]
+            }]
+        )
+        self.assertEqual(service.comments.return_value.list.call_count, 1)
+
+
 class SensitiveErrorLoggingTests(unittest.TestCase):
     def test_api_error_reason_parser_handles_unexpected_json_shapes(self):
         malformed_payloads = [
