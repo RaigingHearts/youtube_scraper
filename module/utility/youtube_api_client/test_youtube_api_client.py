@@ -892,7 +892,7 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
         self.assertEqual(fetched_count, 4)
         self.assertEqual(expected_count, 0)
         self.assertEqual(progress_updates[-1], (4, None))
-        self.assertIn("埋め込み返信数が返信総数を超過", "\\n".join(captured.output))
+        self.assertIn("埋め込み返信数が返信総数を超過", "\n".join(captured.output))
         self.assertEqual(
             data["comment_replies_raw_responses"],
             [{
