@@ -20,6 +20,11 @@ YOUTUBE_API_VERSION = "v3"
 COMMENT_FETCH_THRESHOLD = 100
 
 
+def _is_valid_comment_id(value: Any) -> bool:
+    """YouTubeコメントIDとして利用できる、空白以外を含む文字列か確認する。"""
+    return isinstance(value, str) and bool(value.strip())
+
+
 def get_youtube_service(
     api_key: str,
     error_callback: Optional[Callable[[str], None]] = None,
@@ -247,8 +252,7 @@ def fetch_all_comments(
             logger.error(message)
             record_notification("channel_info", "error", "APIエラー", message)
         except Exception as e:
-            message = f"チャンネル情報取得中に予期せぬエラーが発生しました: {_safe_exception_summary(e)}"
-            record_error("channel_info", message)
+            message = f"チャンネル情報取得中に予期せぬエラーが発生しました: {_safe_exception_summary(e)}"            record_error("channel_info", message)
             logger.error(message)
             record_notification("channel_info", "error", "エラー", message)
 
@@ -286,7 +290,33 @@ def fetch_all_comments(
 
             thread_items_accounted = 0
             for thread_index, thread in enumerate(thread_items, start=1):
-                thread_snippet = thread.get("snippet", {})
+                if not isinstance(thread, dict):
+                    message = (
+                        "コメントスレッド要素が辞書ではないためスキップしました: "
+                        "item={}, value_type={}".format(
+                            thread_index, type(thread).__name__
+                        )
+                    )
+                    record_error("comment_threads", message)
+                    reply_totals_known = False
+                    thread_items_accounted += 1
+                    logger.warning(message)
+                    continue
+
+                thread_snippet = thread.get("snippet")
+                if not isinstance(thread_snippet, dict):
+                    message = (
+                        "コメントスレッドのsnippetが辞書ではないためスキップしました: "
+                        "item={}, value_type={}".format(
+                            thread_index, type(thread_snippet).__name__
+                        )
+                    )
+                    record_error("comment_threads", message)
+                    reply_totals_known = False
+                    thread_items_accounted += 1
+                    logger.warning(message)
+                    continue
+
                 raw_reply_count = thread_snippet.get("totalReplyCount")
                 reply_count_is_valid = (
                     type(raw_reply_count) is int and raw_reply_count >= 0
@@ -300,8 +330,26 @@ def fetch_all_comments(
                         type(raw_reply_count).__name__
                     )
 
-                parent_comment = thread_snippet.get("topLevelComment", {})
-                parent_id = parent_comment.get("id") or thread.get("id")
+                parent_comment = thread_snippet.get("topLevelComment")
+                parent_comment_id = (
+                    parent_comment.get("id")
+                    if isinstance(parent_comment, dict) else None
+                )
+                if _is_valid_comment_id(parent_comment_id):
+                    parent_id = parent_comment_id
+                else:
+                    fallback_parent_id = thread.get("id")
+                    parent_id = (
+                        fallback_parent_id
+                        if _is_valid_comment_id(fallback_parent_id) else None
+                    )
+                    message = (
+                        "topLevelComment.idが欠落または不正なため、"
+                        "有効なthread.idへフォールバックしました: item={}, "
+                        "fallback_available={}"
+                    ).format(thread_index, parent_id is not None)
+                    record_error("comment_threads", message)
+                    logger.warning(message)
 
                 if parent_id and parent_id in seen_parent_ids:
                     duplicate_parent_count += 1
@@ -337,13 +385,12 @@ def fetch_all_comments(
                     )
                     embedded_replies = []
 
-                if not parent_id and (
-                    reply_count is None or reply_count > 0 or embedded_replies
-                ):
-                    message = "返信数が不明または記録されたスレッドに親コメントIDがないため、返信取得をスキップしました。"
-                    record_error("reply_comments", message)
-                    logger.warning(message)
-                    continue
+                if not parent_id:
+                    if reply_count is None or reply_count > 0 or embedded_replies:
+                        logger.warning(
+                            "有効な親コメントIDがないため、返信取得をスキップしました。"
+                        )
+                        continue
 
                 embedded_reply_ids = set()
                 for embedded_reply in embedded_replies:
@@ -497,8 +544,7 @@ def fetch_all_comments(
                             continue
                         if reply_id:
                             seen_reply_ids.add(reply_id)
-                        fetched_on_page += 1
-                    comments_fetched_count += fetched_on_page
+                        fetched_on_page += 1                    comments_fetched_count += fetched_on_page
                     if progress_callback:
                         progress_callback(
                             comments_fetched_count,
