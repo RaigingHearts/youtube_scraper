@@ -846,6 +846,63 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
                 )
 
 
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_embedded_reply_count_exceeding_total_falls_back_without_double_counting(
+        self, get_service
+    ):
+        thread_response = {
+            "items": [{
+                "id": "parent-1",
+                "snippet": {
+                    "totalReplyCount": 2,
+                    "topLevelComment": {"id": "parent-1"}
+                },
+                "replies": {
+                    "comments": [
+                        {"id": "reply-1"},
+                        {"id": "reply-2"},
+                        {"id": "reply-3"}
+                    ]
+                }
+            }]
+        }
+        external_page = {
+            "items": [
+                {"id": "reply-1"},
+                {"id": "reply-2"},
+                {"id": "reply-3"}
+            ]
+        }
+        service = make_service(thread_response, [external_page])
+        get_service.return_value = service
+        progress_updates = []
+
+        with self.assertLogs(youtube_api_client.logger, level="WARNING") as captured:
+            data, fetched_count, expected_count = (
+                youtube_api_client.fetch_all_comments(
+                    "key",
+                    "video",
+                    progress_callback=lambda current, total, message: (
+                        progress_updates.append((current, total))
+                    )
+                )
+            )
+
+        self.assertEqual(data["fetch_status"], "complete")
+        self.assertEqual(fetched_count, 4)
+        self.assertEqual(expected_count, 0)
+        self.assertEqual(progress_updates[-1], (4, None))
+        self.assertIn("埋め込み返信数が返信総数を超過", "\\n".join(captured.output))
+        self.assertEqual(
+            data["comment_replies_raw_responses"],
+            [{
+                "parent_id": "parent-1",
+                "raw_responses": [external_page]
+            }]
+        )
+        self.assertEqual(service.comments.return_value.list.call_count, 1)
+
+
 class SensitiveErrorLoggingTests(unittest.TestCase):
     def test_api_error_reason_parser_handles_unexpected_json_shapes(self):
         malformed_payloads = [
