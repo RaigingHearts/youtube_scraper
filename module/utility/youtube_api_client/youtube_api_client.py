@@ -252,7 +252,8 @@ def fetch_all_comments(
             logger.error(message)
             record_notification("channel_info", "error", "APIエラー", message)
         except Exception as e:
-            message = f"チャンネル情報取得中に予期せぬエラーが発生しました: {_safe_exception_summary(e)}"            record_error("channel_info", message)
+            message = f"チャンネル情報取得中に予期せぬエラーが発生しました: {_safe_exception_summary(e)}"
+            record_error("channel_info", message)
             logger.error(message)
             record_notification("channel_info", "error", "エラー", message)
 
@@ -544,7 +545,8 @@ def fetch_all_comments(
                             continue
                         if reply_id:
                             seen_reply_ids.add(reply_id)
-                        fetched_on_page += 1                    comments_fetched_count += fetched_on_page
+                        fetched_on_page += 1
+                    comments_fetched_count += fetched_on_page
                     if progress_callback:
                         progress_callback(
                             comments_fetched_count,
