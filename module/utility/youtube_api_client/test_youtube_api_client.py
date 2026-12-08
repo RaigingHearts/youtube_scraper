@@ -971,6 +971,43 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
                     "comment-parent"
                 )
 
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_malformed_top_level_comment_objects_fall_back_safely(
+        self, get_service
+    ):
+        malformed_comments = [None, [], "invalid"]
+        for malformed_comment in malformed_comments:
+            with self.subTest(top_level_comment=malformed_comment):
+                thread_response = {
+                    "items": [{
+                        "id": "thread-parent",
+                        "snippet": {
+                            "totalReplyCount": 1,
+                            "topLevelComment": malformed_comment
+                        }
+                    }]
+                }
+                external_page = {"items": [{"id": "reply-1"}]}
+                service = make_service(thread_response, [external_page])
+                get_service.return_value = service
+
+                data, fetched_count, _ = (
+                    youtube_api_client.fetch_all_comments("key", "video")
+                )
+
+                self.assertEqual(fetched_count, 2)
+                self.assertEqual(data["fetch_status"], "partial")
+                self.assertTrue(data["errors"])
+                self.assertEqual(
+                    service.comments.return_value.list.call_args.kwargs["parentId"],
+                    "thread-parent"
+                )
+                self.assertEqual(
+                    data["comment_replies_raw_responses"][0]["parent_id"],
+                    "thread-parent"
+                )
+
     @patch.object(youtube_api_client, "get_youtube_service")
     def test_malformed_thread_shapes_are_recorded_and_later_threads_continue(
         self, get_service
