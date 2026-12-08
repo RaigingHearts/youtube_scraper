@@ -584,7 +584,7 @@ class TkStageIntegrationTests(unittest.TestCase):
                 tcl_lifecycle_events
             )
         )
-        self.assertEqual(
+        self.assertIn(
             1,
             shutdown_diagnostics["quit_poll_depths"],
             "ポーリングコールバック内からmainloop終了が要求されていません: {!r}".format(
