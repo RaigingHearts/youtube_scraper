@@ -379,7 +379,7 @@ class TkStageIntegrationTests(unittest.TestCase):
         shutdown_diagnostics = {
             "events": [],
             "poll_depth": 0,
-            "quit_poll_depth": None,
+            "quit_poll_depths": [],
         }
         original_poll = app._poll_gui_requests
         original_schedule = app._schedule_gui_request_polling
@@ -479,7 +479,7 @@ class TkStageIntegrationTests(unittest.TestCase):
             )
 
         def record_quit():
-            shutdown_diagnostics["quit_poll_depth"] = (
+            shutdown_diagnostics["quit_poll_depths"].append(
                 shutdown_diagnostics["poll_depth"]
             )
             shutdown_diagnostics["events"].append(
@@ -585,8 +585,8 @@ class TkStageIntegrationTests(unittest.TestCase):
             )
         )
         self.assertEqual(
-            shutdown_diagnostics["quit_poll_depth"],
             1,
+            shutdown_diagnostics["quit_poll_depths"],
             "ポーリングコールバック内からmainloop終了が要求されていません: {!r}".format(
                 shutdown_diagnostics
             ),
