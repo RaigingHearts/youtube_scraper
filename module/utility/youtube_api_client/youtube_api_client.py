@@ -384,6 +384,20 @@ def fetch_all_comments(
                         parent_id,
                         len(embedded_reply_ids)
                     )
+                elif (
+                    reply_count is not None
+                    and len(embedded_reply_ids) > reply_count
+                ):
+                    # 埋め込み返信がAPIの総数を超える場合は不整合として扱い、
+                    # 期待件数を未確定にして外部取得で再確認する。
+                    reply_count = None
+                    reply_totals_known = False
+                    logger.warning(
+                        "埋め込み返信数が返信総数を超過しているため、外部取得へ進みます: parent_id=%s, embedded=%d, total=%d",
+                        parent_id,
+                        len(embedded_reply_ids),
+                        raw_reply_count
+                    )
 
                 if reply_count is not None:
                     total_replies_expected += reply_count
@@ -395,7 +409,7 @@ def fetch_all_comments(
                 result_data["comment_replies_raw_responses"].append(
                     reply_record)
 
-                if reply_count is not None and len(embedded_reply_ids) >= reply_count:
+                if reply_count is not None and len(embedded_reply_ids) == reply_count:
                     logger.debug(
                         "埋め込み返信で全件取得済みのため外部取得を省略: parent_id=%s, embedded=%d, total=%d",
                         parent_id,
