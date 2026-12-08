@@ -247,8 +247,7 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
     def test_quota_exceeded_during_reply_fetch_preserves_partial_data(
         self, get_service
     ):
-        thread_response = {
-            "pageInfo": {"totalResults": 1},
+        thread_response = {            "pageInfo": {"totalResults": 1},
             "items": [{
                 "id": "parent-1",
                 "snippet": {
@@ -497,8 +496,7 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
         assert_notification(self, data, "comment_threads", "warning")
 
     @patch.object(youtube_api_client, "get_youtube_service")
-    def test_progress_total_is_confirmed_only_after_last_thread_is_processed(
-        self, get_service
+    def test_progress_total_is_confirmed_only_after_last_thread_is_processed(        self, get_service
     ):
         thread_response = {
             "items": [
@@ -747,8 +745,7 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
                     "topLevelComment": {"id": "parent-1"}
                 },
                 "replies": {
-                    "comments": [
-                        None,
+                    "comments": [                        None,
                         "invalid",
                         {"id": []},
                         {"id": "reply-1"}
@@ -901,6 +898,156 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
             }]
         )
         self.assertEqual(service.comments.return_value.list.call_count, 1)
+
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_invalid_parent_comment_ids_fall_back_to_valid_thread_ids(
+        self, get_service
+    ):
+        invalid_ids = [None, "", "   ", 123, [], {}]
+        for invalid_id in invalid_ids:
+            with self.subTest(invalid_id=invalid_id):
+                thread_response = {
+                    "items": [{
+                        "id": "thread-parent",
+                        "snippet": {
+                            "totalReplyCount": 1,
+                            "topLevelComment": {"id": invalid_id}
+                        }
+                    }]
+                }
+                external_page = {"items": [{"id": "reply-1"}]}
+                service = make_service(thread_response, [external_page])
+                get_service.return_value = service
+
+                data, fetched_count, _ = (
+                    youtube_api_client.fetch_all_comments("key", "video")
+                )
+
+                self.assertEqual(fetched_count, 2)
+                self.assertEqual(data["fetch_status"], "partial")
+                self.assertTrue(data["errors"])
+                self.assertEqual(
+                    service.comments.return_value.list.call_args.kwargs["parentId"],
+                    "thread-parent"
+                )
+                self.assertEqual(
+                    data["comment_replies_raw_responses"][0]["parent_id"],
+                    "thread-parent"
+                )
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_valid_top_level_comment_id_wins_over_invalid_thread_id(
+        self, get_service
+    ):
+        invalid_thread_ids = [123, [], {}]
+        for invalid_id in invalid_thread_ids:
+            with self.subTest(invalid_thread_id=invalid_id):
+                thread_response = {
+                    "items": [{
+                        "id": invalid_id,
+                        "snippet": {
+                            "totalReplyCount": 1,
+                            "topLevelComment": {"id": "comment-parent"}
+                        }
+                    }]
+                }
+                external_page = {"items": [{"id": "reply-1"}]}
+                service = make_service(thread_response, [external_page])
+                get_service.return_value = service
+
+                data, fetched_count, _ = (
+                    youtube_api_client.fetch_all_comments("key", "video")
+                )
+
+                self.assertEqual(fetched_count, 2)
+                self.assertEqual(data["errors"], [])
+                self.assertEqual(
+                    service.comments.return_value.list.call_args.kwargs["parentId"],
+                    "comment-parent"
+                )
+                self.assertEqual(
+                    data["comment_replies_raw_responses"][0]["parent_id"],
+                    "comment-parent"
+                )
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_malformed_thread_shapes_are_recorded_and_later_threads_continue(
+        self, get_service
+    ):
+        thread_response = {
+            "items": [
+                None,
+                "invalid-thread",
+                {
+                    "id": "missing-snippet",
+                    "snippet": None
+                },
+                {
+                    "id": "list-snippet",
+                    "snippet": []
+                },
+                {
+                    "id": "valid-parent",
+                    "snippet": {
+                        "totalReplyCount": 0,
+                        "topLevelComment": {"id": "valid-parent"}
+                    }
+                }
+            ]
+        }
+        service = make_service(thread_response, [])
+        get_service.return_value = service
+
+        data, fetched_count, expected_count = (
+            youtube_api_client.fetch_all_comments("key", "video")
+        )
+
+        self.assertEqual(fetched_count, 1)
+        self.assertEqual(expected_count, 0)
+        self.assertEqual(data["fetch_status"], "partial")
+        self.assertEqual(len(data["errors"]), 4)
+        self.assertEqual(data["comment_threads_raw_responses"], [thread_response])
+        service.comments.return_value.list.assert_not_called()
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_invalid_parent_ids_never_reach_reply_api_or_raw_records(
+        self, get_service
+    ):
+        thread_response = {
+            "items": [
+                {
+                    "id": [],
+                    "snippet": {
+                        "totalReplyCount": 2,
+                        "topLevelComment": {"id": {}}
+                    }
+                },
+                {
+                    "id": "valid-parent",
+                    "snippet": {
+                        "totalReplyCount": 0,
+                        "topLevelComment": {"id": "valid-parent"}
+                    }
+                }
+            ]
+        }
+        service = make_service(thread_response, [])
+        get_service.return_value = service
+
+        data, fetched_count, _ = (
+            youtube_api_client.fetch_all_comments("key", "video")
+        )
+
+        self.assertEqual(fetched_count, 2)
+        self.assertEqual(data["fetch_status"], "partial")
+        service.comments.return_value.list.assert_not_called()
+        self.assertEqual(data["comment_replies_raw_responses"], [])
+        self.assertTrue(all(
+            record.get("parent_id") is None
+            or isinstance(record.get("parent_id"), str)
+            for record in data["comment_replies_raw_responses"]
+        ))
 
 
 class SensitiveErrorLoggingTests(unittest.TestCase):
