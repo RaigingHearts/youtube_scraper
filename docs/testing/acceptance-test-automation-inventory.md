@@ -54,17 +54,17 @@ PR #36のActions実行（Windows Server 2022／Python 3.8.10）では、python -
 CIの標準コマンドはREADMEに記載された次のコマンドとする。
 
 ```bash
-python -m pytest -v
+python -m pytest -v -rs
 ```
 
 pytestは既存のunittest形式のテストケースも収集・実行する。テストコードの形式を一括でpytest形式へ書き換えることは今回の標準化の対象外とし、unittestとpytestの実行件数を合算しない。
 
-Issue #37の作業ブランチHEADでは、pytestが260件を収集して全件成功した（利用者提供のWindows 7／Python 3.8.10ローカル実行結果）。同じHEADに対するGitHub Actionsのpytest実行（Run #27、Windows Server 2022／Python 3.8.10）も成功し、260件すべてが成功した。ローカルとCIの両方でpytest標準化後の実行を確認済みである。
+Issue #37の作業ブランチでは、pytest標準化後のGitHub Actions Run #27・#28（Windows Server 2022／Python 3.8.10）で260件すべてが成功した。PR #38イベントのRun #29もジョブ自体は成功したが、260件中259件成功・1件skipとなった。skip対象は `test_integration.py::TkStageIntegrationTests::test_confirmed_shutdown_answers_pending_confirmation_and_summarizes_notice` で、`setUp()` 内の `tk.Tk()` 初期化時に `tk.TclError` が発生すると `SkipTest` に変換されるテストである。Run #29の当時の出力ではskip理由の詳細が表示されていないため、具体的なTclError内容は未確認。CIでは `-rs` を付けて以後のskip理由を出力し、GUI統合テストのskipを成功扱いしない。利用者提供のWindows 7／Python 3.8.10ローカル実行では260件すべて成功した。
 
 ## 5. CIの合否ルール
 
 1. pytestの失敗が1件でもあればCI失敗とする。
-2. skipが発生した場合、ジョブ自体が成功表示でも、そのskip対象を実行済み・合格済みとは扱わない。skip理由と対象テストを確認し、GUI統合テストがskipされた実行はGUI統合確認の合格証拠にしない。
+2. skipが発生した場合、ジョブ自体が成功表示でも、そのskip対象を実行済み・合格済みとは扱わない。CIでは `python -m pytest -v -rs` を使用してskip理由を出力し、skip理由と対象テストを確認する。GUI統合テストがskipされた実行はGUI統合確認の合格証拠にしない。
 3. CI結果にはOS、runner、Python、実行コマンド、検出・成功・失敗・skip件数、対象コミットを紐付ける。
 4. 実API通信をCIへ導入しない。APIモックのテストを継続的な回帰検証の基準とする。
 5. Windows Server 2022／Python 3.8.10での成功は、その組合せにおける自動テスト結果であり、Windows 7での動作保証へ読み替えない。
