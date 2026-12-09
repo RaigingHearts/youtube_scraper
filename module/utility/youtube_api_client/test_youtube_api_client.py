@@ -1133,6 +1133,51 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
                 service.comments.return_value.list.assert_not_called()
 
 
+
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_unresolved_parent_ids_keep_zero_reply_totals_unknown(
+        self, get_service
+    ):
+        missing = object()
+        invalid_ids = [missing, None, "", "   ", 123, [], {}]
+
+        for invalid_id in invalid_ids:
+            with self.subTest(invalid_parent_id=invalid_id):
+                parent_comment = {}
+                thread = {
+                    "snippet": {
+                        "totalReplyCount": 0,
+                        "topLevelComment": parent_comment
+                    }
+                }
+                if invalid_id is not missing:
+                    thread["id"] = invalid_id
+                    parent_comment["id"] = invalid_id
+
+                thread_response = {"items": [thread]}
+                service = make_service(thread_response, [])
+                get_service.return_value = service
+                progress_updates = []
+
+                data, fetched_count, expected_count = (
+                    youtube_api_client.fetch_all_comments(
+                        "key",
+                        "video",
+                        progress_callback=lambda current, total, message: (
+                            progress_updates.append((current, total))
+                        )
+                    )
+                )
+
+                self.assertEqual(fetched_count, 1)
+                self.assertEqual(expected_count, 0)
+                self.assertEqual(progress_updates[-1], (1, None))
+                self.assertEqual(data["fetch_status"], "partial")
+                self.assertTrue(data["errors"])
+                self.assertEqual(data["comment_replies_raw_responses"], [])
+                service.comments.return_value.list.assert_not_called()
+
+
 class SensitiveErrorLoggingTests(unittest.TestCase):
     def test_api_error_reason_parser_handles_unexpected_json_shapes(self):
         malformed_payloads = [
