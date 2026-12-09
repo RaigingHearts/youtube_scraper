@@ -4,13 +4,37 @@ YouTube Data API v3を利用して、指定したYouTube動画の情報、コメ
 
 TkinterによるGUIを備え、動画URLまたは動画IDを指定してコメントを取得できます。取得処理の進捗確認、取得データの保存、ログの確認などを行えます。
 
-## 開発履歴（参考・振り返り）
+## リリース履歴とバージョン管理方針
 
-本表は、実用アプリとしての初期状態から、mainへ取り込まれた主要な機能改善を振り返って整理した参考履歴です。
+本リポジトリでは、作業用ブランチで編集したコードを `main` へマージした時点を「リリース」とします。`main` へのマージが成立したすべての変更は、その時点でバージョン更新の判定対象になります。機能変更・不具合修正だけでなく、テスト、CI、設計資料、ドキュメント、リポジトリ管理などの変更も判定対象から除外しません。変更内容・規模・影響範囲・互換性を確認したうえで、バージョン番号を更新するか、更新する場合にどの番号とするかを判断します。判定対象になることは、毎回必ず番号を更新することを意味しません。
+
+### バージョン番号の判断基準
+
+バージョン番号は、既存の履歴を踏まえたうえで、変更の影響に応じて判断します。基本的な目安は以下のとおりです。
+
+| 区分 | 判断の目安 |
+|---|---|
+| **major** | 既存利用者との互換性を壊す変更、従来の使い方やデータとの非互換を伴う変更 |
+| **minor** | 既存の互換性を保ちながら、利用者向け機能を追加・拡張する変更 |
+| **patch** | 既存機能の不具合修正、堅牢性・安全性の改善、互換性を保つ修正 |
+| **番号更新なし** | マージ内容を評価した結果、利用者向け機能・互換性・品質上の変化がバージョン番号を進める規模に達しないと判断した場合。管理・文書・CI関連の変更も、評価したうえでこの判断になり得ます。 |
+
+これは機械的な分類ではなく、変更全体の内容と影響範囲に基づく判断基準です。複数種類の変更を含む場合は、最も大きな影響を基準にします。各リポジトリのバージョン系列は独立して管理し、他リポジトリの番号をそのまま引き継ぎません。
+
+### タグ付与と検証の扱い
+
+- バージョン更新の要否と番号を判断した後、更新する場合は `main` にマージ済みの対象コミットへバージョンタグを付与します。タグは対象コミットを特定できる注釈付きタグとし、既存タグを移動・上書きしません。
+- タグを作成した場合は、READMEのバージョン・変更履歴とタグの内容を一致させます。
+- バージョン判断に必要な検証は、現時点で再現可能なテスト・確認結果を基準にします。実データを用いた検証は、実施可能性や費用対効果を踏まえて判断し、実データ検証が未実施であることだけを理由にリリースやバージョン判断を一律に保留しません。
+- 未検証の環境・条件・範囲が残る場合は、その内容を明記し、必要に応じて後続の検証課題として管理します。
+
+初期状態は、実稼働可能なアプリケーションを含む `ver_1.0` コミットを基準とします。これは新規開発途中の `0.x` から始まるプロジェクトとして扱うものではありません。初期コミット以降の番号は、実際の変更履歴と上記基準に照らして判断します。
+
+以下は、実用アプリとしての初期状態から main に統合された主要な機能改善を振り返る参考履歴です。すべてのマージを個別のバージョン番号へ機械的に対応付ける一覧ではありません。
 
 | 参考バージョン | 開発段階 | 主な内容 |
 |---|---|---|
-| **v1.0.0** | 初期実用版 | GUIから動画情報・コメント・返信を取得し、JSONへ保存する基本アプリ。基準コミット：[ver_1.0](https://github.com/RaigingHearts/youtube_scraper/commit/0862b044389011ea6f07023b3113964c5d26f4e7) |
+| **v1.0** | 初期実用版 | GUIから動画情報・コメント・返信を取得し、JSONへ保存する基本アプリ。基準コミット：[ver_1.0](https://github.com/RaigingHearts/youtube_scraper/commit/0862b044389011ea6f07023b3113964c5d26f4e7) |
 | **v1.1.0** | 返信コメントの完全取得 | [PR #8](https://github.com/RaigingHearts/youtube_scraper/pull/8)：返信コメントのページング取得を整備 |
 | **v1.2.0** | 取得状態・進捗の改善 | [PR #9](https://github.com/RaigingHearts/youtube_scraper/pull/9)、[#11](https://github.com/RaigingHearts/youtube_scraper/pull/11)、[#14](https://github.com/RaigingHearts/youtube_scraper/pull/14)：取得状態、累積進捗、コメント無効動画への対応 |
 | **v1.3.0** | 取得品質・共通基盤・安全性 | [PR #16](https://github.com/RaigingHearts/youtube_scraper/pull/16)、[#17](https://github.com/RaigingHearts/youtube_scraper/pull/17)、[#18](https://github.com/RaigingHearts/youtube_scraper/pull/18)：logging統一、コメント重複への対策、ログへの認証情報露出防止 |
@@ -19,9 +43,49 @@ TkinterによるGUIを備え、動画URLまたは動画IDを指定してコメ�
 | **v1.6.0** | テスト整備 | [PR #28](https://github.com/RaigingHearts/youtube_scraper/pull/28)：ユニットテスト・Tkイベントループ統合テストの整備と検証記録 |
 | **v1.7.0** | 取得中断・例外時の安定化 | [PR #31](https://github.com/RaigingHearts/youtube_scraper/pull/31)、[#32](https://github.com/RaigingHearts/youtube_scraper/pull/32)：クォータ超過時の中断と部分データ保持、例外時のGUI状態復旧 |
 
-この番号は開発経緯を読みやすくするための**遡及的な参考表記**であり、GitHub Releasesや正式なバージョンタグとして公開したものではありません。最初の実用アプリを基準に整理しています。GitHub上の「Initial commit」はLICENSEのみのコミットであるため、アプリの基準点には実用アプリを含む ver_1.0 コミットを採用しています。
+この表の番号は開発経緯を読みやすくするための**遡及的な参考表記**であり、GitHub Releasesや正式なバージョンタグとして公開したものではありません。初期実用版 `v1.0` は、実稼働可能なアプリケーションを含む `ver_1.0` コミット（`0862b044389011ea6f07023b3113964c5d26f4e7`）を基準点としています。GitHub上の別コミット「Initial commit」はLICENSEのみを追加したもので、実用アプリの開始点とは区別します。`ver_1.0` コミットに正式なGitタグが付いていたことを意味するものではありません。
 
-PR #21〜#26のリポジトリ整理・設計資料・テスト配置整備は、開発を支える管理・品質基盤の改善として扱い、アプリケーション機能のバージョン番号には個別加算していません。OpenのPR #30も、未マージのため履歴には含めていません。
+PR #21〜#26のリポジトリ整理・設計資料・テスト配置整備、PR #36のCI整備を含め、mainへマージされた変更はすべてリリースであり、バージョン更新の判定対象です。管理・品質基盤の変更であることを理由に判定対象から除外するものではありません。内容と影響範囲を確認した結果、アプリケーションのバージョン番号を更新しない判断になる場合はあります。OpenのPR #30は未マージのため、リリース履歴には含めていません。
+
+### mainマージごとの遡及的なバージョン判定一覧
+
+以下は、初期実用版 `ver_1.0` の基準コミット以降に `main` へ取り込まれた変更について、今回の合意済み基準でマージ単位に遡及評価した一覧です。**各行がリリースであり、各行がバージョン更新の判定対象**です。「更新なし」は判定を省略した意味ではなく、変更内容を評価したうえで番号を進めないとした結果です。
+
+表中の番号は、今回の遡及評価による候補です。現時点で正式なGitタグやGitHub Releaseが作成済みという意味ではありません。番号は、初期基準 `1.0` からマージ順に積み上げています。
+
+| mainへのマージ | 主な変更内容 | 判定 | 遡及バージョン候補 |
+|---|---|---|---|
+| 初期実用版 `ver_1.0`（[`0862b04`](https://github.com/RaigingHearts/youtube_scraper/commit/0862b044389011ea6f07023b3113964c5d26f4e7)） | 実稼働可能なアプリケーションを含む初期基準 | 初期基準 | **1.0** |
+| 初期同期マージ（[`29194b7`](https://github.com/RaigingHearts/youtube_scraper/commit/29194b791eef13fe86057d49b8fd1b81cd168779)） | LICENSEのみの初期同期。アプリケーション機能への変更なし | 更新なし：リポジトリ初期同期として評価 | **1.0 維持** |
+| [PR #8](https://github.com/RaigingHearts/youtube_scraper/pull/8)（[`4617e3d`](https://github.com/RaigingHearts/youtube_scraper/commit/4617e3d5530e48a3d9da48d2254c347a2f1ebcb4)） | 返信コメントのページング取得を実装し、返信を完全取得 | MINOR：利用者向け機能拡張 | **1.1.0** |
+| [PR #9](https://github.com/RaigingHearts/youtube_scraper/pull/9)（[`89985fe`](https://github.com/RaigingHearts/youtube_scraper/commit/89985fe00b824da2325e1937440b301ce54f92fe)） | `fetch_status` / `errors` を追加し、完了・部分取得・失敗・キャンセルを区別 | MINOR：利用者向け取得状態機能の追加 | **1.2.0** |
+| [PR #11](https://github.com/RaigingHearts/youtube_scraper/pull/11)（[`84250b1`](https://github.com/RaigingHearts/youtube_scraper/commit/84250b1416cc3654e8a14ab2d9b934e48955d247)） | 累積進捗の見積もりを修正 | PATCH：既存機能の改善 | **1.2.1** |
+| [PR #14](https://github.com/RaigingHearts/youtube_scraper/pull/14)（[`45d4f01`](https://github.com/RaigingHearts/youtube_scraper/commit/45d4f01)） | コメント無効動画の専用状態、GUI通知、取得済みメタデータ保持 | PATCH：既存処理の堅牢性改善 | **1.2.2** |
+| [PR #16](https://github.com/RaigingHearts/youtube_scraper/pull/16)（[`f83fd01`](https://github.com/RaigingHearts/youtube_scraper/commit/f83fd01)） | loggingの標準化、初期化時の副作用を除去 | PATCH：保守性・安定性改善 | **1.2.3** |
+| [PR #18](https://github.com/RaigingHearts/youtube_scraper/pull/18)（[`29a6b67`](https://github.com/RaigingHearts/youtube_scraper/commit/29a6b67)） | DEBUGログへのAPIキー・ページトークン露出を防止し、API例外情報を安全化 | PATCH：セキュリティ改善 | **1.2.4** |
+| [PR #19](https://github.com/RaigingHearts/youtube_scraper/pull/19)（[`99526e9`](https://github.com/RaigingHearts/youtube_scraper/commit/99526e95ebcf41d3bc48776973504d458a7776b4)） | Shorts、Live、モバイル、YouTube Music等のURL形式に対応 | MINOR：後方互換性を保つ入力形式の拡張 | **1.3.0** |
+| [PR #17](https://github.com/RaigingHearts/youtube_scraper/pull/17)（[`d203a8f`](https://github.com/RaigingHearts/youtube_scraper/commit/d203a8f)） | 親コメント・返信取得の重複排除、ユニーク件数と診断ログを整備 | PATCH：取得品質・堅牢性改善 | **1.3.1** |
+| [PR #21](https://github.com/RaigingHearts/youtube_scraper/pull/21) | リポジトリ整理、README整備 | 更新なし：管理・文書変更として評価 | **1.3.1 維持** |
+| [PR #22](https://github.com/RaigingHearts/youtube_scraper/pull/22) | GUIメインスレッド設計資料を追加 | 更新なし：設計資料として評価 | **1.3.1 維持** |
+| [PR #23](https://github.com/RaigingHearts/youtube_scraper/pull/23) | テスト環境に関する観測事項を設計資料へ追加 | 更新なし：検証記録として評価 | **1.3.1 維持** |
+| [PR #24](https://github.com/RaigingHearts/youtube_scraper/pull/24) | 不要になったloggerテストのプレースホルダーを削除 | 更新なし：テスト整理として評価 | **1.3.1 維持** |
+| [PR #25](https://github.com/RaigingHearts/youtube_scraper/pull/25) | ステージ横断の並行処理設計資料を追加 | 更新なし：設計資料として評価 | **1.3.1 維持** |
+| [PR #26](https://github.com/RaigingHearts/youtube_scraper/pull/26) | テスト探索のための `__init__.py` を追加 | 更新なし：テスト配置・収集基盤の整備として評価 | **1.3.1 維持** |
+| [PR #27](https://github.com/RaigingHearts/youtube_scraper/pull/27)（[`3fc13a6`](https://github.com/RaigingHearts/youtube_scraper/commit/3fc13a6a40ac69dfd4cae7eb3c53a10ad509165b)） | GUIメインスレッド構成、WorkerHandle、キャンセル、終了処理、部分保存の堅牢性を改善 | PATCH：互換性を維持した内部処理の信頼性改善 | **1.3.2** |
+| [PR #28](https://github.com/RaigingHearts/youtube_scraper/pull/28)（[`f411f0d`](https://github.com/RaigingHearts/youtube_scraper/commit/f411f0dd6fcdb8b1e3f812f6de452551dccda776)） | テスト基盤とStage 1〜4のテストを拡充 | 更新なし：テスト整備として評価 | **1.3.2 維持** |
+| [PR #31](https://github.com/RaigingHearts/youtube_scraper/pull/31)（[`e09a187`](https://github.com/RaigingHearts/youtube_scraper/commit/e09a1872b62a873bfbc4ad5d4683dccb67c6a126)） | クォータ超過への対応と部分取得結果の保持 | PATCH：既存取得処理の堅牢性改善 | **1.3.3** |
+| [PR #32](https://github.com/RaigingHearts/youtube_scraper/pull/32)（[`f490aee`](https://github.com/RaigingHearts/youtube_scraper/commit/f490aeec42f55bd790027cec9f9d3404bd46d0a8)） | 例外時のGUI状態復旧と部分取得結果の保持 | PATCH：既存処理の信頼性改善 | **1.3.4** |
+| [PR #36](https://github.com/RaigingHearts/youtube_scraper/pull/36)（[`cbef7c6`](https://github.com/RaigingHearts/youtube_scraper/commit/cbef7c6a9ee0086c014125021b35f1f47eb9a771)） | Windows / Python 3.8.10向けGitHub Actions CIを整備 | 更新なし：CI基盤として評価 | **1.3.4 維持** |
+| [PR #34](https://github.com/RaigingHearts/youtube_scraper/pull/34)（[`93909a3`](https://github.com/RaigingHearts/youtube_scraper/commit/93909a366f1cab0b49413df97c7310665cf86f1d)） | 埋め込み返信を利用して不要な返信API再取得を省略 | PATCH：互換性を維持した取得効率改善 | **1.3.5** |
+| [PR #38](https://github.com/RaigingHearts/youtube_scraper/pull/38)（[`2044441`](https://github.com/RaigingHearts/youtube_scraper/commit/2044441893a128ac5fbf9c1f32ef2111291278ae)） | 親コメントIDと不正なスレッド構造の検証を強化 | PATCH：入力検証・堅牢性改善 | **1.3.6** |
+
+上記は、初期基準以降の**21件のPRマージ**をすべて個別に評価したものです。これとは別に、GitHubリポジトリ作成時のLICENSEのみの初期コミットを取り込んだ同期マージ（[`29194b7`](https://github.com/RaigingHearts/youtube_scraper/commit/29194b7)）も、マージとして評価対象に含めますが、アプリケーションのバージョン番号は更新しない判断です。したがって、今回の対象はPRマージ21件と初期同期マージ1件の計22マージです。
+
+遡及判定の集計は、**MINOR 3件、PATCH 10件、番号更新なし 9件**です。初期基準 `1.0` からの最終候補は **`1.3.6`** となります。以前の暫定集計 `1.1.6` はPR #8・#9・#11の取り込み漏れがあったため訂正し、本一覧の `1.3.6` を優先します。
+
+従来の「参考バージョン」表（v1.1.0〜v1.7.0）は、複数のPRをまとめた開発経緯の見出しとして残しています。今回の表は各mainマージを一件ずつ判定した遡及一覧であり、両者は目的が異なります。旧参考表の番号を、今回の候補番号や正式タグと読み替えないでください。
+
+なお、GitHubのLICENSEのみの「Initial commit」は、実用アプリを含む初期基準 `ver_1.0` とは別のコミットです。また、ここに示す遡及候補はタグ作成済みの事実を示すものではありません。正式タグの作成は、一覧と対象コミットを確認した後に別途行います。
 
 ## 開発方針・開発環境
 
