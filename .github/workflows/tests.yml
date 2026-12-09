@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  unittest:
-    name: unittest (Windows, Python 3.8.10)
+  pytest:
+    name: pytest (Windows, Python 3.8.10)
     runs-on: windows-2022
     timeout-minutes: 15
 
@@ -28,5 +28,8 @@ jobs:
       - name: Install runtime dependencies
         run: python -m pip install google-api-python-client cryptography
 
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-test.txt
+
       - name: Run test suite
-        run: python -m unittest discover -v
+        run: python -m pytest -v -rs
