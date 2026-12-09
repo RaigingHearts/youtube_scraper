@@ -388,6 +388,7 @@ def fetch_all_comments(
 
                 if not parent_id:
                     if reply_count is None or reply_count > 0 or embedded_replies:
+                        reply_totals_known = False
                         logger.warning(
                             "有効な親コメントIDがないため、返信取得をスキップしました。"
                         )
