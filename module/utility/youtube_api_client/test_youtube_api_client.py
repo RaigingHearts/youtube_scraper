@@ -1084,6 +1084,55 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
                 self.assertTrue(data["errors"])
 
 
+    @patch.object(youtube_api_client, "get_youtube_service")
+    def test_invalid_thread_page_items_record_error_and_continue_to_next_page(
+        self, get_service
+    ):
+        invalid_items_values = [None, 123, {}, "invalid"]
+        for invalid_items in invalid_items_values:
+            with self.subTest(items=invalid_items):
+                malformed_page = {
+                    "items": invalid_items,
+                    "nextPageToken": "thread-page-2"
+                }
+                valid_page = {
+                    "items": [{
+                        "id": "valid-parent",
+                        "snippet": {
+                            "totalReplyCount": 0,
+                            "topLevelComment": {"id": "valid-parent"}
+                        }
+                    }]
+                }
+                service = make_service(malformed_page, [])
+                execute = service.commentThreads.return_value.list.return_value.execute
+                execute.side_effect = [malformed_page, valid_page]
+                get_service.return_value = service
+
+                data, fetched_count, expected_count = (
+                    youtube_api_client.fetch_all_comments("key", "video")
+                )
+
+                self.assertEqual(data["fetch_status"], "partial")
+                self.assertEqual(fetched_count, 1)
+                self.assertEqual(expected_count, 0)
+                self.assertEqual(
+                    data["comment_threads_raw_responses"],
+                    [malformed_page, valid_page]
+                )
+                self.assertEqual(len(data["errors"]), 1)
+                self.assertEqual(data["errors"][0]["stage"], "comment_threads")
+                self.assertIn("items", data["errors"][0]["message"])
+                self.assertEqual(execute.call_count, 2)
+                self.assertEqual(
+                    service.commentThreads.return_value.list.call_args_list[1].kwargs[
+                        "pageToken"
+                    ],
+                    "thread-page-2"
+                )
+                service.comments.return_value.list.assert_not_called()
+
+
 class SensitiveErrorLoggingTests(unittest.TestCase):
     def test_api_error_reason_parser_handles_unexpected_json_shapes(self):
         malformed_payloads = [
