@@ -1,0 +1,69 @@
+{
+    "kind": "youtube#videoListResponse",
+    "etag": "EU7R_15kagNTDPIn7ktg94kY2fY",
+    "items": [
+        {
+            "kind": "youtube#video",
+            "etag": "zXnzLyVYiMICSAZWpxd2v7d1hjI",
+            "id": "nr3nPHE6Vzw",
+            "snippet": {
+                "publishedAt": "2023-12-24T10:00:09Z",
+                "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                "title": "【汚物は消毒だ！】最強の火炎放ｓｈ…草焼き機じゃ！！",
+                "description": "《高評価、チャンネル登録をぜひよろしくお願いします!!》\nhttps://ch.nicovideo.jp/kagaku-kaiketu\n有料チャンネル開始しました！\nここでしか読めない記事や動画が盛りだくさんです！\n有料では今回のガジェットの詳しい構造も公開予定です。\n\n※本動画は許可を得た火災の危険性のない場所で撮影しております。\n\n▷薬理凶室メンバーTwitter\n\n薬理凶室　重工作番　Liar-K（ライアーケー）\nhttps://twitter.com/LiarKani\n\nくられ：https://twitter.com/reraku\nツナっち：https://twitter.com/t_naoya_807\n亜留間次郎：https://twitter.com/aruma_zirou\n淡島りりか：https://twitter.com/148553_50_8\nしろへび：https://twitter.com/shirohebiyakuri\nJoker：https://twitter.com/JokerLunatic\nレイユール：https://twitter.com/rayure_chemist\n倫獄（リンゴ）：https://twitter.com/ringo_yakuri\nデゴチ：https://twitter.com/degochiyakuri\nyasu（ヤス）：https://twitter.com/Shyasuna\n\n▷出演・声優・イラストTwitter\n\nうるちまい子：https://twitter.com/urutimaiko\nかふん：https://twitter.com/kafun\nくがほたる：https://twitter.com/H3r4x\n夢路キリコ：https://twitter.com/yumejikiriko\n八幡ケイ：https://twitter.com/Cei_YhT\n元素：https://twitter.com/porogenso\n\n▷動画シリーズ一気見はコチラ！\n\n【続 科学は全てを解決する!】\nhttps://www.youtube.com/playlist?list=PLqb1_bSznVpmVz-rvMAWZWpfDowe8r6co\n\n【薬理凶室シリーズ】\nhttps://www.youtube.com/playlist?list=PLqb1_bSznVpnHhrb1nSDVqIDIaNkh6YbO\n\n【教科書さんシリーズ】\nhttps://www.youtube.com/playlist?list=PLqb1_bSznVpkeQ_pRLjRyFkBEBzYL-54e\n\n【毒物ずかん／ドヤれる科学】\nhttps://www.youtube.com/playlist?list=PLqb1_bSznVplb0x1mVlPJSl1iKXR99hXv\n\n【そのほかのコラボ動画など】\nhttps://www.youtube.com/playlist?list=PLqb1_bSznVpk4-K60YDNRM9pxN9ReO4fc\n\n\n▷アリエナイ理科の最新刊\n\n購入はコチラから↓\nhttps://www.sansaibooks.co.jp/arienai\n\n\n▷アリエナイ理科ポータル\n\n科学記事・グッズ・仕事のご相談はこちらから↓\nhttps://www.cl20.jp/portal/cosmetic_lyrica/\n\nお悩み相談はこちらから↓\nhttps://www.cl20.jp/portal/movie-question-box/\n\n\n▷衣装・小物製作\nhttps://uenoya2.com/?mode=cate&cbid=348018&csid=7\nhttps://twitter.com/aiwosasite\nhttps://twitter.com/genyou_Co\nhttps://twitter.com/Trifolium000\n\n●LIVE放送の切り抜きなどについて\n　現在、外部の方による切り抜き動画に作成に関してはお断りしております\n\n▷BGM・音楽素材\n\nDOVA-SYNDROME\nhttp://dova-s.jp/\n効果音ラボ\nhttp://soundeffect-lab.info/",
+                "thumbnails": {
+                    "default": {
+                        "url": "https://i.ytimg.com/vi/nr3nPHE6Vzw/default.jpg",
+                        "width": 120,
+                        "height": 90
+                    },
+                    "medium": {
+                        "url": "https://i.ytimg.com/vi/nr3nPHE6Vzw/mqdefault.jpg",
+                        "width": 320,
+                        "height": 180
+                    },
+                    "high": {
+                        "url": "https://i.ytimg.com/vi/nr3nPHE6Vzw/hqdefault.jpg",
+                        "width": 480,
+                        "height": 360
+                    },
+                    "standard": {
+                        "url": "https://i.ytimg.com/vi/nr3nPHE6Vzw/sddefault.jpg",
+                        "width": 640,
+                        "height": 480
+                    },
+                    "maxres": {
+                        "url": "https://i.ytimg.com/vi/nr3nPHE6Vzw/maxresdefault.jpg",
+                        "width": 1280,
+                        "height": 720
+                    }
+                },
+                "channelTitle": "科学はすべてを解決する! [くられ with 薬理凶室]",
+                "tags": [
+                    "アリエナイ理科",
+                    "薬理凶室",
+                    "ア理科",
+                    "アリエナクナイ",
+                    "アリエナイ",
+                    "理科",
+                    "科学",
+                    "kurare",
+                    "くられ",
+                    "先生"
+                ],
+                "categoryId": "28",
+                "liveBroadcastContent": "none",
+                "defaultLanguage": "ja",
+                "localized": {
+                    "title": "【汚物は消毒だ！】最強の火炎放ｓｈ…草焼き機じゃ！！",
+                    "description": "《高評価、チャンネル登録をぜひよろしくお願いします!!》\nhttps://ch.nicovideo.jp/kagaku-kaiketu\n有料チャンネル開始しました！\nここでしか読めない記事や動画が盛りだくさんです！\n有料では今回のガジェットの詳しい構造も公開予定です。\n\n※本動画は許可を得た火災の危険性のない場所で撮影しております。\n\n▷薬理凶室メンバーTwitter\n\n薬理凶室　重工作番　Liar-K（ライアーケー）\nhttps://twitter.com/LiarKani\n\nくられ：https://twitter.com/reraku\nツナっち：https://twitter.com/t_naoya_807\n亜留間次郎：https://twitter.com/aruma_zirou\n淡島りりか：https://twitter.com/148553_50_8\nしろへび：https://twitter.com/shirohebiyakuri\nJoker：https://twitter.com/JokerLunatic\nレイユール：https://twitter.com/rayure_chemist\n倫獄（リンゴ）：https://twitter.com/ringo_yakuri\nデゴチ：https://twitter.com/degochiyakuri\nyasu（ヤス）：https://twitter.com/Shyasuna\n\n▷出演・声優・イラストTwitter\n\nうるちまい子：https://twitter.com/urutimaiko\nかふん：https://twitter.com/kafun\nくがほたる：https://twitter.com/H3r4x\n夢路キリコ：https://twitter.com/yumejikiriko\n八幡ケイ：https://twitter.com/Cei_YhT\n元素：https://twitter.com/porogenso\n\n▷動画シリーズ一気見はコチラ！\n\n【続 科学は全てを解決する!】\nhttps://www.youtube.com/playlist?list=PLqb1_bSznVpmVz-rvMAWZWpfDowe8r6co\n\n【薬理凶室シリーズ】\nhttps://www.youtube.com/playlist?list=PLqb1_bSznVpnHhrb1nSDVqIDIaNkh6YbO\n\n【教科書さんシリーズ】\nhttps://www.youtube.com/playlist?list=PLqb1_bSznVpkeQ_pRLjRyFkBEBzYL-54e\n\n【毒物ずかん／ドヤれる科学】\nhttps://www.youtube.com/playlist?list=PLqb1_bSznVplb0x1mVlPJSl1iKXR99hXv\n\n【そのほかのコラボ動画など】\nhttps://www.youtube.com/playlist?list=PLqb1_bSznVpk4-K60YDNRM9pxN9ReO4fc\n\n\n▷アリエナイ理科の最新刊\n\n購入はコチラから↓\nhttps://www.sansaibooks.co.jp/arienai\n\n\n▷アリエナイ理科ポータル\n\n科学記事・グッズ・仕事のご相談はこちらから↓\nhttps://www.cl20.jp/portal/cosmetic_lyrica/\n\nお悩み相談はこちらから↓\nhttps://www.cl20.jp/portal/movie-question-box/\n\n\n▷衣装・小物製作\nhttps://uenoya2.com/?mode=cate&cbid=348018&csid=7\nhttps://twitter.com/aiwosasite\nhttps://twitter.com/genyou_Co\nhttps://twitter.com/Trifolium000\n\n●LIVE放送の切り抜きなどについて\n　現在、外部の方による切り抜き動画に作成に関してはお断りしております\n\n▷BGM・音楽素材\n\nDOVA-SYNDROME\nhttp://dova-s.jp/\n効果音ラボ\nhttp://soundeffect-lab.info/"
+                },
+                "defaultAudioLanguage": "ja"
+            }
+        }
+    ],
+    "pageInfo": {
+        "totalResults": 1,
+        "resultsPerPage": 1
+    }
+}

@@ -1,0 +1,552 @@
+[
+    {
+        "parent_id": "UgxjxHlidZESN51kJB94AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "Ogh-Xg8moNIYeeAfNIOX2Z8pnkg",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "pvbZoVUQKHnvyB2-Ha8m4TpAGEM",
+                        "id": "UgxjxHlidZESN51kJB94AaABAg.9yqFV6UhH9vA7TXCak_cje",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "１０年くらい前のディスカバリーチャンネルで「怪しい伝説（原題：MythBusters）」\nという番組がありました。爆発や火を扱う実験で生き生きしているのはどこの国の人も一緒ですｗ",
+                            "textOriginal": "１０年くらい前のディスカバリーチャンネルで「怪しい伝説（原題：MythBusters）」\nという番組がありました。爆発や火を扱う実験で生き生きしているのはどこの国の人も一緒ですｗ",
+                            "parentId": "UgxjxHlidZESN51kJB94AaABAg",
+                            "authorDisplayName": "@さといも-q8u",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/Cjc2zDAOt9ajH3pWpz-D6MEVQ-TbIto2wbSzy4dHxz55q2Aja6hMCzG4dPEpCg8nfNUszwDClw=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@%E3%81%95%E3%81%A8%E3%81%84%E3%82%82-q8u",
+                            "authorChannelId": {
+                                "value": "UCObgNl-GFbPmM8hZhyh0l4g"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 2,
+                            "publishedAt": "2024-08-23T05:15:00Z",
+                            "updatedAt": "2024-08-23T05:15:00Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "parent_id": "UgyQjGHq7VhjfOR84kd4AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "RpeIPYWtT4cC7pQpW2Y0q11ekP8",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "KOHs03_V_TRvKCFH-Ty_-w0tNHs",
+                        "id": "UgyQjGHq7VhjfOR84kd4AaABAg.9yhYVp8R9VIA2Kq90CF4yG",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "一応解説すると、LiarK先生のアイコン、つくし卿じゃね？",
+                            "textOriginal": "一応解説すると、LiarK先生のアイコン、つくし卿じゃね？",
+                            "parentId": "UgyQjGHq7VhjfOR84kd4AaABAg",
+                            "authorDisplayName": "@YYY-i1o6w",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/xcxG7YA2Vt7IobvYmwxWXXk2ul43uQIpD11eqTA5s90hdM-dJx5Q2RWlT_cBcBtlGi8QsalL=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@YYY-i1o6w",
+                            "authorChannelId": {
+                                "value": "UCK_6LAU6C00oZwtbRCRIjrw"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 0,
+                            "publishedAt": "2024-04-17T13:39:08Z",
+                            "updatedAt": "2024-04-17T13:39:54Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "parent_id": "UgxdCfmF3uBShBOgmXZ4AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "RNiVRf7Sp6vSBiLb09sRZ3ct12I",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "DJULtxXwZoCdqw5K6QOIqYST1XM",
+                        "id": "UgxdCfmF3uBShBOgmXZ4AaABAg.9yhXAOO2XXC9yhfE6CUgO5",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "一番、様になってる！😂",
+                            "textOriginal": "一番、様になってる！😂",
+                            "parentId": "UgxdCfmF3uBShBOgmXZ4AaABAg",
+                            "authorDisplayName": "@kouichiusui9519",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_mLMNMvI2Oc9rzclCNGkQEFtAL2do-FNfxTeJ0nLft7Umo=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@kouichiusui9519",
+                            "authorChannelId": {
+                                "value": "UCIkReFECw3OZQfXZsm_MJFw"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 10,
+                            "publishedAt": "2023-12-24T13:08:31Z",
+                            "updatedAt": "2023-12-24T13:08:31Z"
+                        }
+                    },
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "QVgA4yyRQF5gwU_zyQz6t07tNQs",
+                        "id": "UgxdCfmF3uBShBOgmXZ4AaABAg.9yhXAOO2XXC9yi7IVd8yh6",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "テッドファイヤーに空目したわ",
+                            "textOriginal": "テッドファイヤーに空目したわ",
+                            "parentId": "UgxdCfmF3uBShBOgmXZ4AaABAg",
+                            "authorDisplayName": "@kintro6087",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_l2_Uc3bf_DbhC46I88g2t0-_I3uwtqFBEe7XhXHPo=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@kintro6087",
+                            "authorChannelId": {
+                                "value": "UCBLVP5XpJ8NQNftCbWDmn3A"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 5,
+                            "publishedAt": "2023-12-24T17:22:31Z",
+                            "updatedAt": "2023-12-24T17:22:31Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "parent_id": "UgwG9YZQ0XW25exRPvx4AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "m6UF2ufSWcZmjY8iUlFa6fQfEJM",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "oSW8uUEWDh5UsuXXJcHeEWvfvtI",
+                        "id": "UgwG9YZQ0XW25exRPvx4AaABAg.9yhTv_akuIH9yifmWPcOuu",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "畑が違うからなんですかね",
+                            "textOriginal": "畑が違うからなんですかね",
+                            "parentId": "UgwG9YZQ0XW25exRPvx4AaABAg",
+                            "authorDisplayName": "@Tea系",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_n4VD3u0AOl0SyqLsxTGvs_6E8ifbslBGXrYHS8a-Zw-A=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@Tea%E7%B3%BB",
+                            "authorChannelId": {
+                                "value": "UCynKkdsJV99GzOd_WRv6GNA"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 17,
+                            "publishedAt": "2023-12-24T22:32:35Z",
+                            "updatedAt": "2023-12-24T22:32:35Z"
+                        }
+                    },
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "f2w249aQAo-w_9OBq37X07GXwqs",
+                        "id": "UgwG9YZQ0XW25exRPvx4AaABAg.9yhTv_akuIH9yj5aeRybk7",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "おやおやおや。\n少し楽しみすぎてしまったようですね",
+                            "textOriginal": "おやおやおや。\n少し楽しみすぎてしまったようですね",
+                            "parentId": "UgwG9YZQ0XW25exRPvx4AaABAg",
+                            "authorDisplayName": "@ムチノコ",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_mSu9IzXrGkMKFQIPWKyMSWM7qMyKqDj5odBslOtjg=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@%E3%83%A0%E3%83%81%E3%83%8E%E3%82%B3",
+                            "authorChannelId": {
+                                "value": "UCFT7Sqp1hty59HOo-9AameQ"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 18,
+                            "publishedAt": "2023-12-25T02:26:54Z",
+                            "updatedAt": "2023-12-25T02:26:54Z"
+                        }
+                    },
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "zLKYj53DdGZavdnevQudzmNF5yQ",
+                        "id": "UgwG9YZQ0XW25exRPvx4AaABAg.9yhTv_akuIHAaOqFMscX8-",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "本人も冷炎でできてるからね",
+                            "textOriginal": "本人も冷炎でできてるからね",
+                            "parentId": "UgwG9YZQ0XW25exRPvx4AaABAg",
+                            "authorDisplayName": "@一般通過ボカロ好き",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/U4LBELouAydS1MdyDf_3oFC1rnoui2YAb36fkcaOUBn2V2bUtMbIdJdQfzna-BhQ2EpQyhar=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@%E4%B8%80%E8%88%AC%E9%80%9A%E9%81%8E%E3%83%9C%E3%82%AB%E3%83%AD%E5%A5%BD%E3%81%8D",
+                            "authorChannelId": {
+                                "value": "UCTRVJ4M37RtAPK0ckY85ZEg"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 0,
+                            "publishedAt": "2026-09-06T01:15:45Z",
+                            "updatedAt": "2026-09-06T01:15:45Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "parent_id": "UgxDFclwvHYuJD-FUZN4AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "kNBgqcg3wkuHrbBAXg0jTZpphRw",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "aF1SE80ItlBy0uNKbH7mv_cUBZk",
+                        "id": "UgxDFclwvHYuJD-FUZN4AaABAg.9yhTRD3WXXYA3tpmD1kvif",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "トコシエコウ灼いてそう()",
+                            "textOriginal": "トコシエコウ灼いてそう()",
+                            "parentId": "UgxDFclwvHYuJD-FUZN4AaABAg",
+                            "authorDisplayName": "@amycat7588",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/0GhqaWJDCXzMr9CZaJd_ltub50pYYCnGMcKRA9i-t3mGjshtoh7wlIMFo93eNLfxodW4Oh81=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@amycat7588",
+                            "authorChannelId": {
+                                "value": "UCZ1BjD3_u1trNIi71JUn0FQ"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 6,
+                            "publishedAt": "2024-05-26T09:39:57Z",
+                            "updatedAt": "2024-05-26T09:39:57Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "parent_id": "UgyUKOR1ILySxi6P31J4AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "6CarrGSIyiqclpRD4iPo0EyU0HI",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "rX2arsXqa4YcgEdBBKM0sPDeN0A",
+                        "id": "UgyUKOR1ILySxi6P31J4AaABAg.9yhO7peVYAU9yhpqvQX8ip",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "危険が危ないから危険人物しか集めなかったんですね。",
+                            "textOriginal": "危険が危ないから危険人物しか集めなかったんですね。",
+                            "parentId": "UgyUKOR1ILySxi6P31J4AaABAg",
+                            "authorDisplayName": "@安治-c7o",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_nJEAYUir_z70dUnPKzrYbOKAHxMYCMNvfCnwziMK1ILg=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@%E5%AE%89%E6%B2%BB-c7o",
+                            "authorChannelId": {
+                                "value": "UCwJJ04w-QzyELel4gmXCL7w"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 14,
+                            "publishedAt": "2023-12-24T14:41:20Z",
+                            "updatedAt": "2023-12-24T14:41:20Z"
+                        }
+                    },
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "4Ot3sEOJBYFZBmj-mKU19odXN1M",
+                        "id": "UgyUKOR1ILySxi6P31J4AaABAg.9yhO7peVYAUA3tpx2fZWl-",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "次回！焼き赤モルモット！！\nお楽しみに〜♪",
+                            "textOriginal": "次回！焼き赤モルモット！！\nお楽しみに〜♪",
+                            "parentId": "UgyUKOR1ILySxi6P31J4AaABAg",
+                            "authorDisplayName": "@amycat7588",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/0GhqaWJDCXzMr9CZaJd_ltub50pYYCnGMcKRA9i-t3mGjshtoh7wlIMFo93eNLfxodW4Oh81=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@amycat7588",
+                            "authorChannelId": {
+                                "value": "UCZ1BjD3_u1trNIi71JUn0FQ"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 2,
+                            "publishedAt": "2024-05-26T09:41:25Z",
+                            "updatedAt": "2024-05-26T09:41:25Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "parent_id": "Ugxeu8nBMXMDH4JeTL54AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "K5iAUCWwzonJq2VQTrgwn3NeYV4",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "G_WiwtpTIvPJn2l3HogCNP68qT0",
+                        "id": "Ugxeu8nBMXMDH4JeTL54AaABAg.9yhNnHnABQX9yltdnO2zYn",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "ご友人が湧いてる......",
+                            "textOriginal": "ご友人が湧いてる......",
+                            "parentId": "Ugxeu8nBMXMDH4JeTL54AaABAg",
+                            "authorDisplayName": "@Furuhara",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/sO-hiMPwExKfEVJejh0EGTd6d4se5J6p4as5tSNa-vGrP8sX50YeXsK4WFgcUiX1rKHFygeb4w=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@Furuhara",
+                            "authorChannelId": {
+                                "value": "UC7DmqgYq5Ib4VrFaRzP4zrQ"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 0,
+                            "publishedAt": "2023-12-26T04:31:27Z",
+                            "updatedAt": "2023-12-26T04:31:27Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "parent_id": "UgzvYopNSHV8Jrj712l4AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "4J5Lby4V60SAiqjjpHCcn6VquME",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "MrsHvD0o6bbgJYix6vCAwBd_tsg",
+                        "id": "UgzvYopNSHV8Jrj712l4AaABAg.9yhMSy2Ineb9yhO0VH0b_F",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "特にレイユール先生の声ステキですねｗ",
+                            "textOriginal": "特にレイユール先生の声ステキですねｗ",
+                            "parentId": "UgzvYopNSHV8Jrj712l4AaABAg",
+                            "authorDisplayName": "@BuddyType89",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_kNiP0saWZTJoeTd53hrLagGqkanpXVPryo8IIHL8kWAJZD=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@BuddyType89",
+                            "authorChannelId": {
+                                "value": "UCfIUo15o8rTSs459vx38eQA"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 54,
+                            "publishedAt": "2023-12-24T10:29:22Z",
+                            "updatedAt": "2023-12-24T10:29:22Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "parent_id": "UgxaoAmdKj-yKHB8rvt4AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "gm8Vylace99sh7HMb1_sJoUnLDY",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "PtFZXUMVnYbHl1xMPT707lqUrq0",
+                        "id": "UgxaoAmdKj-yKHB8rvt4AaABAg.9yhMOn1j7VI9yhRqWdZdvB",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "一切の躊躇なさそうで草も生えるどころか燃える。",
+                            "textOriginal": "一切の躊躇なさそうで草も生えるどころか燃える。",
+                            "parentId": "UgxaoAmdKj-yKHB8rvt4AaABAg",
+                            "authorDisplayName": "@キルシュヴァッサー",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_klD3Xr98veLWFIXOf7GAF4Lg0AdrEmO0YMw0izAKY=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@%E3%82%AD%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%B4%E3%82%A1%E3%83%83%E3%82%B5%E3%83%BC",
+                            "authorChannelId": {
+                                "value": "UCc3pQCj7trpOkVNlnD1ebBg"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 2,
+                            "publishedAt": "2023-12-24T11:02:49Z",
+                            "updatedAt": "2023-12-24T11:02:49Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "parent_id": "UgyTfE5jTpDcocbHFAx4AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "6IL07T2zDXRRnVli7vX9zWMPOmU",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "4OZAgKogaLBMN7Zj0o6dSKZjHFg",
+                        "id": "UgyTfE5jTpDcocbHFAx4AaABAg.9yh5-_FyUBe9yhGSaRXOiz",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "‪✕‬ 消毒 〇 滅却",
+                            "textOriginal": "‪✕‬ 消毒 〇 滅却",
+                            "parentId": "UgyTfE5jTpDcocbHFAx4AaABAg",
+                            "authorDisplayName": "@zeronoim6718",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_ksfiiwjNOGtSV1YnbZtMaDdz7TTgsBIlGPFO9nfoY=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@zeronoim6718",
+                            "authorChannelId": {
+                                "value": "UCGhDsRJcQGIqZ0Xb5-YsFTw"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 0,
+                            "publishedAt": "2023-12-24T09:23:18Z",
+                            "updatedAt": "2023-12-24T09:23:18Z"
+                        }
+                    },
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "1sIBJONzdOXR5hQh6M45IumgoIQ",
+                        "id": "UgyTfE5jTpDcocbHFAx4AaABAg.9yh5-_FyUBe9yhNMELSX4_",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "蒸発させれば何も怖くない…",
+                            "textOriginal": "蒸発させれば何も怖くない…",
+                            "parentId": "UgyTfE5jTpDcocbHFAx4AaABAg",
+                            "authorDisplayName": "@hiramenta",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_k_AhxrQyAHHAiDPgSZZwNfEZmmcHskBBSLnu3VJd8=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@hiramenta",
+                            "authorChannelId": {
+                                "value": "UC99EN-QYqDRl2GxtM-XVJGA"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 0,
+                            "publishedAt": "2023-12-24T10:23:36Z",
+                            "updatedAt": "2023-12-24T10:23:36Z"
+                        }
+                    },
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "QXbdKnVArXyMgT3AuV6v3g3RHo4",
+                        "id": "UgyTfE5jTpDcocbHFAx4AaABAg.9yh5-_FyUBe9yhRE8ITqSG",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "そのまんまの意味と言うか\n実際に草焼き農法っていう技法とか\nその為の農機具としての草焼きバーナーって代物はあって\nそれをやる理由は所謂雑草って呼ばれるタイプの\nその土地に生育してたら困る類の植物を焼き払う事で\nその植物の灰肥料化と土壌の殺菌と除草の\n3工程を一気にこなせるからなんだとか",
+                            "textOriginal": "そのまんまの意味と言うか\n実際に草焼き農法っていう技法とか\nその為の農機具としての草焼きバーナーって代物はあって\nそれをやる理由は所謂雑草って呼ばれるタイプの\nその土地に生育してたら困る類の植物を焼き払う事で\nその植物の灰肥料化と土壌の殺菌と除草の\n3工程を一気にこなせるからなんだとか",
+                            "parentId": "UgyTfE5jTpDcocbHFAx4AaABAg",
+                            "authorDisplayName": "@ねこうさぎ-p4t",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_licv6fYNUYUajlhp72gi-pkcjtZAKJO8NKHo202x4=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@%E3%81%AD%E3%81%93%E3%81%86%E3%81%95%E3%81%8E-p4t",
+                            "authorChannelId": {
+                                "value": "UC8trkT_4hegFd-IAWxUEuBg"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 0,
+                            "publishedAt": "2023-12-24T10:57:27Z",
+                            "updatedAt": "2023-12-24T10:57:27Z"
+                        }
+                    },
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "FOx9Et4mclwTXrT5d4fOxm_qPPk",
+                        "id": "UgyTfE5jTpDcocbHFAx4AaABAg.9yh5-_FyUBe9yhSrcYn3LE",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "@ねこうさぎ-p4t なるほど！つまりクリスマスを燃やそうt…((殴",
+                            "textOriginal": "@ねこうさぎ-p4t なるほど！つまりクリスマスを燃やそうt…((殴",
+                            "parentId": "UgyTfE5jTpDcocbHFAx4AaABAg",
+                            "authorDisplayName": "@LaLi-p2j1b",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/xv2hum7o7DYDBjI1giyBeYYY6_aJwOHahWHOLV0WzlT1rGirvcdUGbfB3dVZGY8r4FEGSbOO=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@LaLi-p2j1b",
+                            "authorChannelId": {
+                                "value": "UCWwEONjKNMxSCxfpROszQkQ"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 1,
+                            "publishedAt": "2023-12-24T11:11:43Z",
+                            "updatedAt": "2024-06-12T20:54:25Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "parent_id": "UgyNj8PkGiZtneLvpLp4AaABAg",
+        "raw_responses": [
+            {
+                "kind": "youtube#commentListResponse",
+                "etag": "gF1-hN27TZtSs8Y-OCMs6K4TsAU",
+                "pageInfo": {
+                    "resultsPerPage": 100
+                },
+                "items": [
+                    {
+                        "kind": "youtube#comment",
+                        "etag": "PNppTeCobHtvnt9kn8UJUOkckA4",
+                        "id": "UgyNj8PkGiZtneLvpLp4AaABAg.9yh4_KEBXwF9yhO6Z11zxC",
+                        "snippet": {
+                            "channelId": "UC_sxCGl2slqyAj9i26KLKuA",
+                            "textDisplay": "草焼き機という名の火炎放射器やろw",
+                            "textOriginal": "草焼き機という名の火炎放射器やろw",
+                            "parentId": "UgyNj8PkGiZtneLvpLp4AaABAg",
+                            "authorDisplayName": "@ゆっとう",
+                            "authorProfileImageUrl": "https://yt3.ggpht.com/U3bSAEfOXiDDSiuyhlOdFaFRPoXvEV6qCiDDhwQ7oYgdBeXObuL1KlEw11F-8JqJJCZBXCLX=s48-c-k-c0x00ffffff-no-rj",
+                            "authorChannelUrl": "http://www.youtube.com/@%E3%82%86%E3%81%A3%E3%81%A8%E3%81%86",
+                            "authorChannelId": {
+                                "value": "UCDtFEFvg3xlfU-_tmccNteQ"
+                            },
+                            "canRate": true,
+                            "viewerRating": "none",
+                            "likeCount": 5,
+                            "publishedAt": "2023-12-24T10:30:12Z",
+                            "updatedAt": "2023-12-24T10:30:12Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+]

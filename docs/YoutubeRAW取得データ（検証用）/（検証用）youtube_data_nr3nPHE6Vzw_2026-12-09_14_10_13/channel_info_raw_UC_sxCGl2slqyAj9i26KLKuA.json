@@ -1,0 +1,44 @@
+{
+    "kind": "youtube#channelListResponse",
+    "etag": "HGZ8GUXgCvlm1j5LXdsOxike9J0",
+    "pageInfo": {
+        "totalResults": 1,
+        "resultsPerPage": 5
+    },
+    "items": [
+        {
+            "kind": "youtube#channel",
+            "etag": "RpfVjAzsvcPd1Pfz2K4mG33fnNM",
+            "id": "UC_sxCGl2slqyAj9i26KLKuA",
+            "snippet": {
+                "title": "科学はすべてを解決する! [くられ with 薬理凶室]",
+                "description": "漫画、ドラマの科学監修でお馴染みのくられ先生率いる、専門家集団である「薬理凶室」とオモシロおかしく学びましょう。各位、著書多数。\n\nTwitterで告知などしております。\n（広報）https://x.com/yakuri_iteminfo\n（くられ）https://x.com/reraku\n\n書籍（一部）\nhttps://www.sansaibooks.co.jp/tag/0005/\n\n仕事の連絡などは\nhttps://www.cl20.jp/portal/contact/\n公式サイト\nhttps://www.cl20.jp/portal/\n",
+                "customUrl": "@krr",
+                "publishedAt": "2017-04-09T06:27:02Z",
+                "thumbnails": {
+                    "default": {
+                        "url": "https://yt3.ggpht.com/jY-cPA9Mr5GQ8yzuGZLwkh8XYrkxaeuHzORC3cCgwnU6GVLYvkh0haqYTvd2yPCwCilt2gls1g=s88-c-k-c0x00ffffff-no-rj",
+                        "width": 88,
+                        "height": 88
+                    },
+                    "medium": {
+                        "url": "https://yt3.ggpht.com/jY-cPA9Mr5GQ8yzuGZLwkh8XYrkxaeuHzORC3cCgwnU6GVLYvkh0haqYTvd2yPCwCilt2gls1g=s240-c-k-c0x00ffffff-no-rj",
+                        "width": 240,
+                        "height": 240
+                    },
+                    "high": {
+                        "url": "https://yt3.ggpht.com/jY-cPA9Mr5GQ8yzuGZLwkh8XYrkxaeuHzORC3cCgwnU6GVLYvkh0haqYTvd2yPCwCilt2gls1g=s800-c-k-c0x00ffffff-no-rj",
+                        "width": 800,
+                        "height": 800
+                    }
+                },
+                "defaultLanguage": "ja",
+                "localized": {
+                    "title": "科学はすべてを解決する! [くられ with 薬理凶室]",
+                    "description": "漫画、ドラマの科学監修でお馴染みのくられ先生率いる、専門家集団である「薬理凶室」とオモシロおかしく学びましょう。各位、著書多数。\n\nTwitterで告知などしております。\n（広報）https://x.com/yakuri_iteminfo\n（くられ）https://x.com/reraku\n\n書籍（一部）\nhttps://www.sansaibooks.co.jp/tag/0005/\n\n仕事の連絡などは\nhttps://www.cl20.jp/portal/contact/\n公式サイト\nhttps://www.cl20.jp/portal/\n"
+                },
+                "country": "JP"
+            }
+        }
+    ]
+}

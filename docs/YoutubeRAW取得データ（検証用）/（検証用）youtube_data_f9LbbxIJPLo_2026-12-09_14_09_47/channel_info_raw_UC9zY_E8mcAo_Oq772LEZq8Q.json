@@ -1,0 +1,44 @@
+{
+    "kind": "youtube#channelListResponse",
+    "etag": "QRmtUeNTMMw0IRNSTqShV5L2Cx4",
+    "pageInfo": {
+        "totalResults": 1,
+        "resultsPerPage": 5
+    },
+    "items": [
+        {
+            "kind": "youtube#channel",
+            "etag": "scTfJdNUEiFvN2wRqDaYc-l45HE",
+            "id": "UC9zY_E8mcAo_Oq772LEZq8Q",
+            "snippet": {
+                "title": "THE FIRST TAKE",
+                "description": "A microphone and a white studio.\nAnd 1 rule. You’ve got 1 TAKE.\n＿\n\nCAPTURE THE TAKE.\nTHIS MOMENT.\nTHIS SOUND.\n\nTHE FIRST TAKE\nIT ONLY HAPPENS ONCE.\n\n■「THE FIRST TAKE」OFFICIAL \nWeb Site: https://www.thefirsttake.jp/ \nInstagram: https://www.instagram.com/the_firsttake/ \nX: https://x.com/The_FirstTake\nTikTok: https://www.tiktok.com/@the_first_take \nTHE FIRST TIMES: https://www.thefirsttimes.jp/\n\n■RULES\n白いスタジオに置かれた一本のマイク。 \nここでのルールはただ一つ。\n一発撮りのパフォーマンスをすること。 \n\n■STATEMENT\n一発撮りで切りとる。\n今という時間と、\n今しか出せない音を。\n\nTHE FIRST TAKE\nこの瞬間は、二度とない。\n",
+                "customUrl": "@the_firsttake",
+                "publishedAt": "2019-11-05T11:51:17.905563Z",
+                "thumbnails": {
+                    "default": {
+                        "url": "https://yt3.ggpht.com/9BgyvTvh7ChcvzmTaVswHeMhsYkdioM9NUWYF7nuTXgRR_UTWBJxh3_VYz-LETn-Xcxg_BykZjs=s88-c-k-c0x00ffffff-no-rj",
+                        "width": 88,
+                        "height": 88
+                    },
+                    "medium": {
+                        "url": "https://yt3.ggpht.com/9BgyvTvh7ChcvzmTaVswHeMhsYkdioM9NUWYF7nuTXgRR_UTWBJxh3_VYz-LETn-Xcxg_BykZjs=s240-c-k-c0x00ffffff-no-rj",
+                        "width": 240,
+                        "height": 240
+                    },
+                    "high": {
+                        "url": "https://yt3.ggpht.com/9BgyvTvh7ChcvzmTaVswHeMhsYkdioM9NUWYF7nuTXgRR_UTWBJxh3_VYz-LETn-Xcxg_BykZjs=s800-c-k-c0x00ffffff-no-rj",
+                        "width": 800,
+                        "height": 800
+                    }
+                },
+                "defaultLanguage": "ja",
+                "localized": {
+                    "title": "THE FIRST TAKE",
+                    "description": "A microphone and a white studio.\nAnd 1 rule. You’ve got 1 TAKE.\n＿\n\nCAPTURE THE TAKE.\nTHIS MOMENT.\nTHIS SOUND.\n\nTHE FIRST TAKE\nIT ONLY HAPPENS ONCE.\n\n■「THE FIRST TAKE」OFFICIAL \nWeb Site: https://www.thefirsttake.jp/ \nInstagram: https://www.instagram.com/the_firsttake/ \nX: https://x.com/The_FirstTake\nTikTok: https://www.tiktok.com/@the_first_take \nTHE FIRST TIMES: https://www.thefirsttimes.jp/\n\n■RULES\n白いスタジオに置かれた一本のマイク。 \nここでのルールはただ一つ。\n一発撮りのパフォーマンスをすること。 \n\n■STATEMENT\n一発撮りで切りとる。\n今という時間と、\n今しか出せない音を。\n\nTHE FIRST TAKE\nこの瞬間は、二度とない。\n"
+                },
+                "country": "JP"
+            }
+        }
+    ]
+}

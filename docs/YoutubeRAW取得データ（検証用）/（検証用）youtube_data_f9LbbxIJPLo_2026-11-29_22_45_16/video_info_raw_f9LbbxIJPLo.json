@@ -1,0 +1,75 @@
+{
+    "kind": "youtube#videoListResponse",
+    "etag": "aespEPl-X22CGFKv9CGzPItiUOI",
+    "items": [
+        {
+            "kind": "youtube#video",
+            "etag": "EyBW0rNai0HZUGAGzjSGYfxgfZw",
+            "id": "f9LbbxIJPLo",
+            "snippet": {
+                "publishedAt": "2026-11-27T13:00:07Z",
+                "channelId": "UC9zY_E8mcAo_Oq772LEZq8Q",
+                "title": "ゴダイゴ - 銀河鉄道999 / THE FIRST TAKE",
+                "description": "「THE FIRST TAKE」は、一発撮りのパフォーマンスを鮮明に切り取るYouTubeチャンネル。\n\n第730回は、メジャーデビュー50周年を迎えたゴダイゴが初登場。\n今回披露する楽曲は1979年のリリース以降、様々な世代から愛され続けている「銀河鉄道999」。\n今もなお輝き続けている不朽の名曲を一発撮りで披露。\n\nSTREAMING & DOWNLOAD: https://godiego.lnk.to/999_NM\n\n\n■ゴダイゴ OFFICIAL\nWeb Site: https://godiego.co.jp/godiego/\nhttps://columbia.jp/artist-info/godiego/\nhttps://godiego50th.jp/\nYouTube: https://www.youtube.com/channel/UCqgsGL3BOtzsHIXuRDl8s8A\nX: https://x.com/takekawa_staff\nhttps://x.com/mickieyoshino\nInstagram: https://www.instagram.com/takekawa_yukihide/\nhttps://www.instagram.com/mickieyoshino/\nTikTok: https://www.tiktok.com/@takekawa_yukihide\n\n■「THE FIRST TAKE」OFFICIAL  \nWeb Site: https://www.thefirsttake.jp/ \nInstagram: https://www.instagram.com/the_firsttake/ \nX: https://twitter.com/The_FirstTake    \nTikTok: https://www.tiktok.com/@the_first_take \nTHE FIRST TIMES: https://www.thefirsttimes.jp/\n\n■RULES\n白いスタジオに置かれた一本のマイク。 \nここでのルールはただ一つ。\n一発撮りのパフォーマンスをすること。 \n\nA microphone and a white studio.\nAnd 1 rule.\nYou’ve got 1 TAKE.\n\n■STATEMENT\n一発撮りで切りとる。\n今という時間と、\n今しか出せない音を。\n\nTHE FIRST TAKE\nこの瞬間は、二度とない。\n\nCAPTURE THE TAKE.\nTHIS MOMENT.\nTHIS SOUND.\n\nTHE FIRST TAKE\nIT ONLY HAPPENS ONCE.\n\nEpisode 730 features the first appearance of GODIEGO, as they celebrate the 50th anniversary of their major-label debut.\nThey will perform “The Galaxy Express 999,” a song cherished by generations since its 1979 release.\nEnjoy the one-shot performance of this timeless classic that shines as brightly as ever.\n\nCREDITS    \n―     \nDirector/Creative Director: Keisuke Shimizu\nArt Director: Yo Kimura\nCopywriter: Hiroshi Yamazaki\nDirector of Photography: Masato Moriyama\nDIT: Koichi Yuri (Spice)\nCamera Assistant: Yuta Naruse (Spice), Hisanori Watariguchi (Spice), Ryo Kawasaki (Spice)\nLighting Director: Kazuhide Toya\nChief Lighting Assistant: Tomohisa Nishimura\nLighting Assistant: Yuji Suzuki, Syunsuke Kikuchi, Hajime Takao, Chisato Nishimoto\nArt Designer: Naoto Kashiwagi (studio noll)\nArt Assistant: Shunya Okano (studio noll), Taku Yoshikawa (studio noll)\nOffline Editor: Masato Kudo (FAB)\nColorist/Online Editor: Toyokatsu Tanno (Imagica EMS), Seri Tsuchiya (Imagica EMS)\nProduction Assistant: Nagisa Taki, Kaoru Shirasuna, Yasuhiro Koshida, Suzu Takano\nMovie Producer: Masato Kudo (FAB)\nSound Engineer: Kunihiko Imai\nSound Director: Hirotake Ohnishi (SCOOP Music), Hiroshi Usami\nHair & Make up: Chiharu Igarashi\n\n#THEFIRSTTAKE #ゴダイゴ #銀河鉄道999",
+                "thumbnails": {
+                    "default": {
+                        "url": "https://i.ytimg.com/vi/f9LbbxIJPLo/default.jpg",
+                        "width": 120,
+                        "height": 90
+                    },
+                    "medium": {
+                        "url": "https://i.ytimg.com/vi/f9LbbxIJPLo/mqdefault.jpg",
+                        "width": 320,
+                        "height": 180
+                    },
+                    "high": {
+                        "url": "https://i.ytimg.com/vi/f9LbbxIJPLo/hqdefault.jpg",
+                        "width": 480,
+                        "height": 360
+                    },
+                    "standard": {
+                        "url": "https://i.ytimg.com/vi/f9LbbxIJPLo/sddefault.jpg",
+                        "width": 640,
+                        "height": 480
+                    },
+                    "maxres": {
+                        "url": "https://i.ytimg.com/vi/f9LbbxIJPLo/maxresdefault.jpg",
+                        "width": 1280,
+                        "height": 720
+                    },
+                    "uhd": {
+                        "url": "https://i.ytimg.com/vi/f9LbbxIJPLo/uhddefault.jpg",
+                        "width": 3840,
+                        "height": 2160
+                    }
+                },
+                "channelTitle": "THE FIRST TAKE",
+                "tags": [
+                    "the first take",
+                    "firsttake",
+                    "ファーストテイク",
+                    "ふぁーすとていく",
+                    "一発撮り",
+                    "TFT",
+                    "音楽",
+                    "音楽番組",
+                    "ゴダイゴ",
+                    "Godiego",
+                    "銀河鉄道999"
+                ],
+                "categoryId": "10",
+                "liveBroadcastContent": "none",
+                "defaultLanguage": "ja",
+                "localized": {
+                    "title": "ゴダイゴ - 銀河鉄道999 / THE FIRST TAKE",
+                    "description": "「THE FIRST TAKE」は、一発撮りのパフォーマンスを鮮明に切り取るYouTubeチャンネル。\n\n第730回は、メジャーデビュー50周年を迎えたゴダイゴが初登場。\n今回披露する楽曲は1979年のリリース以降、様々な世代から愛され続けている「銀河鉄道999」。\n今もなお輝き続けている不朽の名曲を一発撮りで披露。\n\nSTREAMING & DOWNLOAD: https://godiego.lnk.to/999_NM\n\n\n■ゴダイゴ OFFICIAL\nWeb Site: https://godiego.co.jp/godiego/\nhttps://columbia.jp/artist-info/godiego/\nhttps://godiego50th.jp/\nYouTube: https://www.youtube.com/channel/UCqgsGL3BOtzsHIXuRDl8s8A\nX: https://x.com/takekawa_staff\nhttps://x.com/mickieyoshino\nInstagram: https://www.instagram.com/takekawa_yukihide/\nhttps://www.instagram.com/mickieyoshino/\nTikTok: https://www.tiktok.com/@takekawa_yukihide\n\n■「THE FIRST TAKE」OFFICIAL  \nWeb Site: https://www.thefirsttake.jp/ \nInstagram: https://www.instagram.com/the_firsttake/ \nX: https://twitter.com/The_FirstTake    \nTikTok: https://www.tiktok.com/@the_first_take \nTHE FIRST TIMES: https://www.thefirsttimes.jp/\n\n■RULES\n白いスタジオに置かれた一本のマイク。 \nここでのルールはただ一つ。\n一発撮りのパフォーマンスをすること。 \n\nA microphone and a white studio.\nAnd 1 rule.\nYou’ve got 1 TAKE.\n\n■STATEMENT\n一発撮りで切りとる。\n今という時間と、\n今しか出せない音を。\n\nTHE FIRST TAKE\nこの瞬間は、二度とない。\n\nCAPTURE THE TAKE.\nTHIS MOMENT.\nTHIS SOUND.\n\nTHE FIRST TAKE\nIT ONLY HAPPENS ONCE.\n\nEpisode 730 features the first appearance of GODIEGO, as they celebrate the 50th anniversary of their major-label debut.\nThey will perform “The Galaxy Express 999,” a song cherished by generations since its 1979 release.\nEnjoy the one-shot performance of this timeless classic that shines as brightly as ever.\n\nCREDITS    \n―     \nDirector/Creative Director: Keisuke Shimizu\nArt Director: Yo Kimura\nCopywriter: Hiroshi Yamazaki\nDirector of Photography: Masato Moriyama\nDIT: Koichi Yuri (Spice)\nCamera Assistant: Yuta Naruse (Spice), Hisanori Watariguchi (Spice), Ryo Kawasaki (Spice)\nLighting Director: Kazuhide Toya\nChief Lighting Assistant: Tomohisa Nishimura\nLighting Assistant: Yuji Suzuki, Syunsuke Kikuchi, Hajime Takao, Chisato Nishimoto\nArt Designer: Naoto Kashiwagi (studio noll)\nArt Assistant: Shunya Okano (studio noll), Taku Yoshikawa (studio noll)\nOffline Editor: Masato Kudo (FAB)\nColorist/Online Editor: Toyokatsu Tanno (Imagica EMS), Seri Tsuchiya (Imagica EMS)\nProduction Assistant: Nagisa Taki, Kaoru Shirasuna, Yasuhiro Koshida, Suzu Takano\nMovie Producer: Masato Kudo (FAB)\nSound Engineer: Kunihiko Imai\nSound Director: Hirotake Ohnishi (SCOOP Music), Hiroshi Usami\nHair & Make up: Chiharu Igarashi\n\n#THEFIRSTTAKE #ゴダイゴ #銀河鉄道999"
+                },
+                "defaultAudioLanguage": "ja"
+            }
+        }
+    ],
+    "pageInfo": {
+        "totalResults": 1,
+        "resultsPerPage": 1
+    }
+}

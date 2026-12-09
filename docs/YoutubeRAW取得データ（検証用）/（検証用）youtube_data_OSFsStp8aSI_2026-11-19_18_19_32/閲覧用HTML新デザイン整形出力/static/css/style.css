@@ -1,0 +1,499 @@
+/* ========================================
+   Base
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f3f5f8;
+    color: #252a32;
+    font-family:
+        "Yu Gothic",
+        "Meiryo",
+        "Hiragino Kaku Gothic ProN",
+        sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page-shell {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+/* ========================================
+   Header
+======================================== */
+
+.site-header {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e3e7ed;
+}
+
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.brand-mark {
+    width: 30px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #e62117;
+    color: #fff;
+    font-size: 12px;
+}
+
+.brand-name {
+    color: #252a32;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.header-caption {
+    color: #9aa2ad;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+/* ========================================
+   Main Layout
+======================================== */
+
+.main-content {
+    padding: 34px 0 60px;
+}
+
+.video-section {
+    margin-bottom: 54px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: #e62117;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #252a32;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.section-description {
+    margin: 5px 0 0;
+    color: #929aa5;
+    font-size: 13px;
+}
+
+/* ========================================
+   Video Card
+======================================== */
+
+.video-card {
+    padding: 28px;
+    overflow: hidden;
+    border: 1px solid #e6eaf0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(31, 45, 61, 0.045);
+}
+
+.video-title {
+    margin: 0 0 22px;
+    color: #202630;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.video-channel-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.channel-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border: 2px solid #f0f1f3;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.channel-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.channel-label {
+    color: #9aa2ad;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.channel-name {
+    color: #343b46;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.video-thumbnail-wrap {
+    width: 100%;
+    margin: 0 0 24px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #eef0f3;
+}
+
+.video-thumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.video-description {
+    margin: 0 0 20px;
+    padding: 20px 22px;
+    border: 1px solid #edf0f3;
+    border-radius: 9px;
+    background: #f8f9fb;
+}
+
+.video-description h3 {
+    margin: 0 0 9px;
+    color: #626c79;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.video-description p {
+    margin: 0;
+    color: #555f6c;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.video-publication {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 17px;
+    border-top: 1px solid #edf0f3;
+}
+
+.publication-label {
+    color: #9aa2ad;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.publication-date {
+    color: #77818e;
+    font-size: 12px;
+}
+
+/* ========================================
+   Comments
+======================================== */
+
+.comments-section {
+    margin-bottom: 30px;
+}
+
+.comments-heading {
+    margin-bottom: 22px;
+}
+
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.comment-thread {
+    overflow: hidden;
+    border: 1px solid #e5e9ef;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(31, 45, 61, 0.035);
+}
+
+.comment-card {
+    padding: 20px 23px;
+}
+
+.main-comment {
+    background: #fff;
+}
+
+.comment-card-top {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+}
+
+.comment-type {
+    color: #a0a8b3;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.comment-author {
+    margin: 0 0 8px;
+    color: #303844;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.comment-text {
+    margin: 0 0 14px;
+    color: #4b5562;
+    font-size: 14px;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: #9aa2ad;
+    font-size: 11px;
+}
+
+.meta-likes {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.heart-icon {
+    color: #e62117;
+    font-size: 12px;
+}
+
+/* ========================================
+   Replies
+======================================== */
+
+.replies-container {
+    padding: 4px 16px 14px 28px;
+    background: #fafbfc;
+}
+
+.reply-comment {
+    position: relative;
+    margin-top: 10px;
+    padding: 15px 18px 15px 20px;
+    border: 1px solid #edf0f3;
+    border-left: 3px solid #e62117;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.reply-comment .comment-card-top {
+    margin-bottom: 6px;
+}
+
+.reply-indicator {
+    color: #e62117;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.reply-comment .comment-author {
+    font-size: 13px;
+}
+
+.reply-comment .comment-text {
+    margin-bottom: 11px;
+    font-size: 13px;
+}
+
+/* ========================================
+   Empty State
+======================================== */
+
+.empty-state {
+    padding: 48px 20px;
+    border: 1px dashed #dce1e8;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+}
+
+.empty-icon {
+    display: block;
+    margin-bottom: 8px;
+    color: #c5cbd3;
+    font-size: 32px;
+}
+
+.empty-title {
+    margin: 0;
+    color: #596371;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.empty-description {
+    margin: 5px 0 0;
+    color: #9aa2ad;
+    font-size: 12px;
+}
+
+/* ========================================
+   Footer
+======================================== */
+
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0 26px;
+    border-top: 1px solid #e3e7ed;
+    color: #a0a8b3;
+    font-size: 11px;
+}
+
+.footer-brand {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.footer-copy {
+    font-size: 10px;
+}
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 700px) {
+    .page-shell {
+        padding: 0 16px;
+    }
+
+    .site-header {
+        min-height: 64px;
+    }
+
+    .header-caption {
+        font-size: 8px;
+    }
+
+    .main-content {
+        padding-top: 25px;
+    }
+
+    .video-section {
+        margin-bottom: 40px;
+    }
+
+    .video-card {
+        padding: 19px;
+    }
+
+    .video-title {
+        font-size: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .comment-card {
+        padding: 17px;
+    }
+
+    .replies-container {
+        padding: 4px 10px 12px 15px;
+    }
+
+    .reply-comment {
+        padding: 13px 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .page-shell {
+        padding: 0 10px;
+    }
+
+    .brand-name {
+        font-size: 14px;
+    }
+
+    .header-caption {
+        letter-spacing: 0.08em;
+    }
+
+    .video-card {
+        padding: 15px;
+    }
+
+    .video-title {
+        font-size: 18px;
+    }
+
+    .channel-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .comment-text {
+        font-size: 13px;
+    }
+
+    .site-footer {
+        font-size: 10px;
+    }
+}
