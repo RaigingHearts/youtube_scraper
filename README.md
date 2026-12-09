@@ -224,7 +224,7 @@ python -m pip install -r requirements-test.txt
 テスト一式の実行コマンド：
 
 ```bash
-python -m pytest -v
+python -m pytest -v -rs
 ```
 
 テストはルート直下の test_*.py と、各モジュール内の test_*.py に配置されています。pytestの標準探索規則で一括収集されます。既存のunittest形式のテストコードは、移行せずそのままpytestから実行できます。
