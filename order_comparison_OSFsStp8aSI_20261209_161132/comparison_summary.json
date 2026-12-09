@@ -1,0 +1,80 @@
+[
+  {
+    "case": "omitted",
+    "order_parameter": "omitted",
+    "page_count": 12,
+    "raw_record_count": 1146,
+    "unique_parent_comment_id_count": 1145,
+    "duplicate_parent_id_count": 1,
+    "target_comment_occurrences": [
+      {
+        "page": 1,
+        "item": 1
+      },
+      {
+        "page": 8,
+        "item": 78
+      }
+    ],
+    "duplicate_parent_ids": {
+      "UgxnxtbRCxEllgXcCxJ4AaABAg": [
+        {
+          "page": 1,
+          "item": 1
+        },
+        {
+          "page": 8,
+          "item": 78
+        }
+      ]
+    },
+    "raw_file": "comments_raw_OSFsStp8aSI_omitted.json"
+  },
+  {
+    "case": "time",
+    "order_parameter": "time",
+    "page_count": 12,
+    "raw_record_count": 1146,
+    "unique_parent_comment_id_count": 1145,
+    "duplicate_parent_id_count": 1,
+    "target_comment_occurrences": [
+      {
+        "page": 1,
+        "item": 1
+      },
+      {
+        "page": 8,
+        "item": 78
+      }
+    ],
+    "duplicate_parent_ids": {
+      "UgxnxtbRCxEllgXcCxJ4AaABAg": [
+        {
+          "page": 1,
+          "item": 1
+        },
+        {
+          "page": 8,
+          "item": 78
+        }
+      ]
+    },
+    "raw_file": "comments_raw_OSFsStp8aSI_time.json"
+  },
+  {
+    "case": "relevance",
+    "order_parameter": "relevance",
+    "page_count": 11,
+    "raw_record_count": 1038,
+    "unique_parent_comment_id_count": 1038,
+    "duplicate_parent_id_count": 0,
+    "target_comment_occurrences": [
+      {
+        "page": 1,
+        "item": 1
+      }
+    ],
+    "duplicate_parent_ids": {},
+    "raw_file": "comments_raw_OSFsStp8aSI_relevance.json"
+  }
+]
