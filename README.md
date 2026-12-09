@@ -56,6 +56,7 @@ PR #21〜#26のリポジトリ整理・設計資料・テスト配置整備、PR
 | mainへのマージ | 主な変更内容 | 判定 | 遡及バージョン候補 |
 |---|---|---|---|
 | 初期実用版 `ver_1.0`（[`0862b04`](https://github.com/RaigingHearts/youtube_scraper/commit/0862b044389011ea6f07023b3113964c5d26f4e7)） | 実稼働可能なアプリケーションを含む初期基準 | 初期基準 | **1.0** |
+| 初期同期マージ（[`29194b7`](https://github.com/RaigingHearts/youtube_scraper/commit/29194b791eef13fe86057d49b8fd1b81cd168779)） | LICENSEのみの初期同期。アプリケーション機能への変更なし | 更新なし：リポジトリ初期同期として評価 | **1.0 維持** |
 | [PR #8](https://github.com/RaigingHearts/youtube_scraper/pull/8)（[`4617e3d`](https://github.com/RaigingHearts/youtube_scraper/commit/4617e3d5530e48a3d9da48d2254c347a2f1ebcb4)） | 返信コメントのページング取得を実装し、返信を完全取得 | MINOR：利用者向け機能拡張 | **1.1.0** |
 | [PR #9](https://github.com/RaigingHearts/youtube_scraper/pull/9)（[`89985fe`](https://github.com/RaigingHearts/youtube_scraper/commit/89985fe00b824da2325e1937440b301ce54f92fe)） | `fetch_status` / `errors` を追加し、完了・部分取得・失敗・キャンセルを区別 | MINOR：利用者向け取得状態機能の追加 | **1.2.0** |
 | [PR #11](https://github.com/RaigingHearts/youtube_scraper/pull/11)（[`84250b1`](https://github.com/RaigingHearts/youtube_scraper/commit/84250b1416cc3654e8a14ab2d9b934e48955d247)） | 累積進捗の見積もりを修正 | PATCH：既存機能の改善 | **1.2.1** |
