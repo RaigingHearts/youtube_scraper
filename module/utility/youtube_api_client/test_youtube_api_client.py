@@ -1073,11 +1073,12 @@ class FetchAllCommentsReplyTests(unittest.TestCase):
                 service = make_service(thread_response, [])
                 get_service.return_value = service
 
-                data, _, _ = (
+                data, _, expected_count = (
                     youtube_api_client.fetch_all_comments("key", "video")
                 )
 
                 self.assertEqual(data["fetch_status"], "partial")
+                self.assertEqual(expected_count, 0)
                 service.comments.return_value.list.assert_not_called()
                 self.assertEqual(data["comment_replies_raw_responses"], [])
                 self.assertTrue(data["errors"])
