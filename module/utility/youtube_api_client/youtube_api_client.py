@@ -278,16 +278,32 @@ def fetch_all_comments(
             ).execute()
             result_data["comment_threads_raw_responses"].append(response)
 
-            thread_items = response.get("items", [])
-            raw_thread_records_count += len(thread_items)
             next_page_token = response.get("nextPageToken")
-            logger.debug(
-                "コメントスレッドページ取得完了: page=%d, records=%d, next_token=%s",
-                thread_page_number,
-                len(thread_items),
-                _token_fingerprint(next_page_token)
-            )
-            comment_threads_completed = not bool(next_page_token)
+            thread_items = response.get("items", [])
+            if not isinstance(thread_items, list):
+                message = (
+                    "コメントスレッドページのitemsがリストではないため、"
+                    "このページを処理できません: page={}, value_type={}"
+                ).format(thread_page_number, type(thread_items).__name__)
+                record_error("comment_threads", message)
+                reply_totals_known = False
+                comment_threads_completed = False
+                logger.warning(message)
+                logger.debug(
+                    "コメントスレッドページ取得結果: page=%d, records=invalid, next_token=%s",
+                    thread_page_number,
+                    _token_fingerprint(next_page_token)
+                )
+                thread_items = []
+            else:
+                raw_thread_records_count += len(thread_items)
+                logger.debug(
+                    "コメントスレッドページ取得完了: page=%d, records=%d, next_token=%s",
+                    thread_page_number,
+                    len(thread_items),
+                    _token_fingerprint(next_page_token)
+                )
+                comment_threads_completed = not bool(next_page_token)
 
             thread_items_accounted = 0
             for thread_index, thread in enumerate(thread_items, start=1):
