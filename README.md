@@ -213,24 +213,32 @@ GUIの「ログを表示」ボタンから内容を確認できます。
 
 ## テスト
 
-プロジェクトのルートディレクトリから、テスト一式を実行できます。
+プロジェクトのルートディレクトリから、テスト一式を実行できます。テストランナーはpytestを標準とし、pytest形式のテストに加えて既存のunittest形式のテストも実行します。
+
+初回はテスト用依存関係をインストールします。
 
 ```bash
-python -m unittest discover -v
+python -m pip install -r requirements-test.txt
 ```
 
-テストはルート直下の test_*.py と、各モジュール内の test_*.py に配置されています。各テストディレクトリには、unittest discover が再帰的に探索できるよう __init__.py を配置しています。
+テスト一式の実行コマンド：
 
-一部のテストは実Tkイベントループを使用します。Tk GUI環境を利用できない場合、該当する統合テストはスキップされます。
+```bash
+python -m pytest -v
+```
+
+テストはルート直下の test_*.py と、各モジュール内の test_*.py に配置されています。pytestの標準探索規則で一括収集されます。既存のunittest形式のテストコードは、移行せずそのままpytestから実行できます。
 
 特定のモジュールだけを実行する場合は、例えば以下を使用できます。
 
 ```bash
-python -m unittest module.single.youtube_utils.test_youtube_utils -v
-python -m unittest module.utility.youtube_api_client.test_youtube_api_client -v
-python -m unittest module.utility.logger_config.test_logger_config -v
-python -m unittest module.utility.logger_config.test_log_viewer -v
+python -m pytest module/single/youtube_utils/test_youtube_utils.py -v
+python -m pytest module/utility/youtube_api_client/test_youtube_api_client.py -v
+python -m pytest module/utility/logger_config/test_logger_config.py -v
+python -m pytest module/utility/logger_config/test_log_viewer.py -v
 ```
+
+一部のテストは実Tkイベントループを使用します。Tk GUI環境を利用できない場合、該当する統合テストはスキップされます。
 
 テストの成功は、実際のYouTube Data APIを利用した取得確認や、実機GUIの手動受入試験を実施したことを意味しません。実API・実機GUIの確認は、必要性と費用対効果を踏まえて別途判断します。
 
